@@ -4,8 +4,13 @@
 # Time is counted in business days. "Quiet for N days" means N full business
 # days have passed since the last update (an update Friday afternoon, checked
 # Monday morning, is 0).
+#
+# A blocker is any open issue that blocks another open issue, whatever its
+# status. "Warning days" = business days left before the blocked work is due
+# to start (or, for R3, before the program target). Negative = already late.
 
-[R1]  # blocker not moving (any open issue that blocks another)
+[R1]  # blocker not moving
+severity = "High"
 
 # To Do blocker whose start date has passed by this many business days.
 late_start_days = 1
@@ -28,11 +33,31 @@ Bug = 3
 "5" = 15
 "8" = 20
 
+[R2]  # date conflict: blocker due after the blocked work starts
+severity = "High"
+
+[R3]  # negative slack: forecast end after program target
+severity = "High"
+
+[R4]  # cycle in the blocks graph
+severity = "High"
+
+[R5]  # cross-domain link the blocking squad hasn't acknowledged
+severity = "Medium"
+ack_label = "dep-ack"
+
+[R6]  # link added after the blocked issue's current sprint started
+severity = "Medium"
+
+[R7]  # hub: one squad blocks many others this sprint
+severity = "Info"
+min_squads = 4
+
 [R8]  # big blocker: raised the moment the link exists, not after it stalls
-
-# Any open blocker this size or bigger. Severity Medium.
+# Any open blocker this size or bigger.
 big_points = 5
-
-# A smaller blocker still counts when the work it blocks is urgent. Severity High.
+big_severity = "Medium"
+# A smaller blocker still counts when the work it blocks is urgent.
 urgent_points = 3
 urgent_priorities = ["Highest", "High"]
+urgent_severity = "High"

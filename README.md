@@ -4,8 +4,9 @@ One TPM keeps 16+ squads' cross-team work visible without chasing anyone:
 Jira links in, then a dependency map, risk flags with reasons, and a weekly
 status the VP reads without asking.
 
-> Work in progress. Step 1 of 6 is in: the fictional org and a seeded
-> generator that writes Jira-shaped data with nine planted problems.
+> Work in progress, steps 1-2 of 6: a seeded generator that writes Jira-shaped
+> data with nine planted problems, and the deterministic rule engine that
+> catches them.
 
 All data is synthetic. The org (5 domains, 16 squads, 3 cross-domain
 programs) is invented.
@@ -15,7 +16,8 @@ programs) is invented.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-python generate.py          # writes data/issues_week1..4.json + expected_flags.json
+python generate.py                      # data/issues_week1..4.json + expected_flags.json
+python -m radar data/issues_week4.json  # flags, knock-ons, forecast per program
 pytest
 ```
 
@@ -27,9 +29,13 @@ Requires Python 3.12+.
 config/org.toml     the org, programs, target dates, calendar
 config/rules.toml   rule thresholds (stall limits by type and points, big blockers)
 generate.py         seeded generator: event timeline -> weekly Jira snapshots
+radar/model.py      Jira search/jql response -> issues and links (the only Jira-aware module)
+radar/graph.py      blocks graph, cycles, forecast schedule and critical path per program
+radar/rules.py      rules R1-R8: each flag has a reason, issue keys and warning days
 data/               generated snapshots (committed so the site can build from them)
 docs/DATA.md        data contract: which Jira fields the radar reads, and the planted problems
-tests/              generator tests
+docs/RULES.md       what each rule checks, the forecast model, knock-on grouping
+tests/              generator, rule unit tests, and the planted-scenario check
 ```
 
 ## How it maps to a real Jira

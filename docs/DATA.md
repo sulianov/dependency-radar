@@ -61,7 +61,7 @@ agreement). Those are config in a real adapter, not code.
 
 | # | Rule | What happens | Keys (seed 42) | First week |
 | --- | --- | --- | --- | --- |
-| 1 | R1 stalled blocker | Data Platform's storage story (2 points, so stalled after 7 quiet days) goes In Progress Wed Feb 10 and nothing happens after that day. 7 business days quiet at week 4. | DATA-377 | 4 |
+| 1 | R1 stalled blocker | Data Platform's storage roll-out task (2 points, so stalled after 7 quiet days) goes In Progress Wed Feb 10 and nothing happens after that day. 7 business days quiet at week 4. | DATA-377 | 4 |
 | 2 | R2 date conflict | Core Services re-estimates its last rate-limiting story by +8 business days (Fri Feb 5). Public API keeps its Feb 15 start. | CORE-127 blocks API-316 | 2 |
 | 3 | R4 cycle | Two backlog stories; Events and Webhooks adds the reverse link on Feb 4. | IAM-366, EVT-218 | 2 |
 | 4 | R5 unowned interface | Infrastructure owes Reports regional export storage. Linked since planning, never acked. | INFRA-231 blocks RPT-387 | 1 |

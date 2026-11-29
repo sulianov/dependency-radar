@@ -4,14 +4,15 @@ version = "0.1.0"
 description = "Cross-squad dependency map, risk flags and weekly status from Jira links (synthetic demo)"
 authors = [{ name = "Viacheslav Ulianov" }]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = ["networkx>=3.2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
 
 [tool.setuptools]
 py-modules = ["generate"]
+packages = ["radar"]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".", "tests"]
 testpaths = ["tests"]
