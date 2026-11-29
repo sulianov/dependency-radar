@@ -1,0 +1,86 @@
+{
+ "seed": 42,
+ "note": "Ground truth for the eval. Never sent to the model.",
+ "flags": [
+  {
+   "problem": 4,
+   "rule": "R5",
+   "title": "Cross-domain interface with no owner acknowledgement",
+   "issue_keys": [
+    "INFRA-231",
+    "RPT-387"
+   ],
+   "first_week": 1,
+   "program": "P3"
+  },
+  {
+   "problem": null,
+   "rule": "R7",
+   "title": "Hub squad blocks 4+ others this sprint",
+   "issue_keys": [
+    "DATA-377"
+   ],
+   "first_week": 1,
+   "program": "P3",
+   "squad": "plt-data",
+   "required": false
+  },
+  {
+   "problem": 2,
+   "rule": "R2",
+   "title": "Date conflict: blocker due after blocked work starts",
+   "issue_keys": [
+    "CORE-127",
+    "API-316"
+   ],
+   "first_week": 2,
+   "program": "P2"
+  },
+  {
+   "problem": 3,
+   "rule": "R4",
+   "title": "Circular dependency between two squads",
+   "issue_keys": [
+    "IAM-366",
+    "EVT-217"
+   ],
+   "first_week": 2,
+   "program": "P3"
+  },
+  {
+   "problem": 6,
+   "rule": "R3",
+   "title": "Long chain with negative slack to program target",
+   "issue_keys": [
+    "ENG-268",
+    "ONB-300"
+   ],
+   "first_week": 3,
+   "program": "P1",
+   "root_cause": "ENG-268",
+   "chain_end": "ONB-300"
+  },
+  {
+   "problem": 1,
+   "rule": "R1",
+   "title": "Blocker stalled 9 days In Progress with no update",
+   "issue_keys": [
+    "DATA-377"
+   ],
+   "first_week": 4,
+   "program": "P3",
+   "stalled_days_at_first_week": 9
+  },
+  {
+   "problem": 5,
+   "rule": "R6",
+   "title": "Dependency added mid-sprint",
+   "issue_keys": [
+    "CORE-129",
+    "API-318"
+   ],
+   "first_week": 4,
+   "program": "P2"
+  }
+ ]
+}

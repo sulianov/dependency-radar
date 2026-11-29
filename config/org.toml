@@ -1,0 +1,201 @@
+# Dependency Radar - fictional org and scenario.
+# Everything here is synthetic. Names, squads and programs are invented.
+
+[sim]
+seed = 42
+start = 2027-01-04          # Monday; Sprint 1 starts here
+sprint_length_days = 14     # two-week sprints, shared cadence
+week1_as_of = 2027-02-01    # Monday of simulated week 1 (snapshot taken 08:00 UTC)
+planning_start = 2026-12-07 # issues and links were created during this planning window
+planning_end = 2026-12-18
+jira_base_url = "https://radar-demo.atlassian.net"
+
+# ---------------------------------------------------------------- org shape
+# 5 domains, 16 squads, one lead each. Project key = squad's Jira project.
+
+[[squads]]
+id = "col-ingest"
+name = "Ingestion"
+key = "ING"
+domain = "Collection"
+lead = "Maya Lindqvist"
+
+[[squads]]
+id = "col-crawl"
+name = "Crawlers"
+key = "CRW"
+domain = "Collection"
+lead = "Tomas Reyes"
+
+[[squads]]
+id = "col-signals"
+name = "Signal Quality"
+key = "SIG"
+domain = "Collection"
+lead = "Priya Natarajan"
+
+[[squads]]
+id = "sco-models"
+name = "Scoring Models"
+key = "MOD"
+domain = "Scoring"
+lead = "Daniel Okafor"
+
+[[squads]]
+id = "sco-engine"
+name = "Scoring Engine"
+key = "ENG"
+domain = "Scoring"
+lead = "Hana Kobayashi"
+
+[[squads]]
+id = "sco-rules"
+name = "Rules and Factors"
+key = "RUL"
+domain = "Scoring"
+lead = "Lukas Brandt"
+
+[[squads]]
+id = "plt-core"
+name = "Core Services"
+key = "CORE"
+domain = "Platform"
+lead = "Aisha Rahman"
+
+[[squads]]
+id = "plt-data"
+name = "Data Platform"
+key = "DATA"
+domain = "Platform"
+lead = "Marco Bellini"
+
+[[squads]]
+id = "plt-identity"
+name = "Identity and Access"
+key = "IAM"
+domain = "Platform"
+lead = "Sofia Petrova"
+
+[[squads]]
+id = "plt-infra"
+name = "Infrastructure"
+key = "INFRA"
+domain = "Platform"
+lead = "Kwame Mensah"
+
+[[squads]]
+id = "int-api"
+name = "Public API"
+key = "API"
+domain = "Integrations"
+lead = "Elena Vasquez"
+
+[[squads]]
+id = "int-partners"
+name = "Partner Connectors"
+key = "PRT"
+domain = "Integrations"
+lead = "Ravi Shah"
+
+[[squads]]
+id = "int-events"
+name = "Events and Webhooks"
+key = "EVT"
+domain = "Integrations"
+lead = "Nora Fitzgerald"
+
+[[squads]]
+id = "exp-web"
+name = "Web App"
+key = "WEB"
+domain = "Experience"
+lead = "Jonas Weber"
+
+[[squads]]
+id = "exp-reports"
+name = "Reports"
+key = "RPT"
+domain = "Experience"
+lead = "Leila Haddad"
+
+[[squads]]
+id = "exp-onboard"
+name = "Onboarding"
+key = "ONB"
+domain = "Experience"
+lead = "Chen Wei"
+
+# ---------------------------------------------------------------- programs
+# Work packages (wp): a squad's slice of a program. Stories inside a wp run in
+# sequence and are linked "blocks" one to the next. `after` = cross-squad
+# handoff: the last story of each listed wp blocks the first story here.
+# `offset` = earliest start, in business days from sim.start.
+# `days` = business days per story (int, or a list with one entry per story).
+
+[[programs]]
+id = "P1"
+name = "Scoring v2 rollout"
+flow = "Collection -> Scoring -> Experience"
+target = 2027-03-18
+wps = [
+  { id = "p1-ing",  squad = "col-ingest",   theme = "Signal schema v2 ingestion", stories = 4, days = 3 },
+  { id = "p1-sig",  squad = "col-signals",  theme = "v2 signal quality gates", stories = 4, days = 3 },
+  { id = "p1-crw",  squad = "col-crawl",    theme = "Crawler v2 field capture", stories = 4, days = 3 },
+  { id = "p1-mod",  squad = "sco-models",   theme = "Model v2 calibration", stories = 4, days = 3, after = ["p1-ing", "p1-sig"] },
+  { id = "p1-rul",  squad = "sco-rules",    theme = "Factor weights v2", stories = 4, days = 3, after = ["p1-sig", "p1-crw"] },
+  { id = "p1-eng",  squad = "sco-engine",   theme = "Engine v2 scoring path", stories = 4, days = 3, after = ["p1-mod", "p1-rul"] },
+  { id = "p1-web",  squad = "exp-web",      theme = "Score v2 UI and explainers", stories = 3, days = 3, after = ["p1-eng"] },
+  { id = "p1-rpt",  squad = "exp-reports",  theme = "Score v2 in PDF reports", stories = 4, days = 3, after = ["p1-eng"] },
+  { id = "p1-evt",  squad = "int-events",   theme = "Score-changed webhooks v2", stories = 4, days = 3, after = ["p1-eng"] },
+  { id = "p1-onb",  squad = "exp-onboard",  theme = "v2 score onboarding tour", stories = 2, days = 3, after = ["p1-web"] },
+  # standalone work (no links)
+  { id = "p1-l1",   squad = "col-signals",  theme = "v2 signal catalogue docs", stories = 1, days = 3, offset = 12 },
+  { id = "p1-l2",   squad = "sco-models",   theme = "Model card v2", stories = 1, days = 4, offset = 22 },
+  { id = "p1-l3",   squad = "exp-web",      theme = "Retire v1 score feature flags", stories = 1, days = 3, offset = 26 },
+  { id = "p1-l4",   squad = "sco-rules",    theme = "Factor change audit trail", stories = 1, days = 4, offset = 16 },
+]
+
+[[programs]]
+id = "P2"
+name = "Partner API GA"
+flow = "Platform -> Integrations"
+target = 2027-04-09
+wps = [
+  { id = "p2-iam",   squad = "plt-identity", theme = "Partner OAuth client credentials", stories = 4, days = 3 },
+  { id = "p2-infra", squad = "plt-infra",    theme = "API gateway hardening", stories = 3, days = 3 },
+  { id = "p2-core",  squad = "plt-core",     theme = "Rate limiting and quotas", stories = 4, days = 3, offset = 18 },
+  { id = "p2-api",   squad = "int-api",      theme = "Partner API v1 endpoints", stories = 5, days = 3, after = ["p2-iam", "p2-core"] },
+  { id = "p2-prt",   squad = "int-partners", theme = "Partner sandbox and connectors", stories = 4, days = 3, after = ["p2-api"] },
+  { id = "p2-evt",   squad = "int-events",   theme = "Partner webhooks", stories = 4, days = 3, after = ["p2-infra", "p2-iam"] },
+  { id = "p2-web",   squad = "exp-web",      theme = "Partner portal pages", stories = 4, days = 3, after = ["p2-api"] },
+  # standalone work
+  { id = "p2-l1",    squad = "int-api",      theme = "Rate-limit headers in API docs", stories = 1, days = 3, offset = 21 },
+  { id = "p2-l2",    squad = "plt-infra",    theme = "Gateway latency dashboards", stories = 1, days = 4, offset = 18 },
+  { id = "p2-l3",    squad = "int-partners", theme = "Partner support runbook", stories = 1, days = 3, offset = 24 },
+  { id = "p2-l4",    squad = "plt-core",     theme = "Quota usage export", stories = 1, days = 3, offset = 5 },
+]
+
+[[programs]]
+id = "P3"
+name = "Tenant data residency"
+flow = "Platform -> every domain"
+target = 2027-03-26
+wps = [
+  { id = "p3-infra",  squad = "plt-infra",    theme = "Region topology and network", stories = 3, days = 5 },
+  { id = "p3-data",   squad = "plt-data",     theme = "Region-pinned storage", stories = 4, days = [4, 4, 4, 6], after = ["p3-infra"] },
+  { id = "p3-infra2", squad = "plt-infra",    theme = "Regional object storage for exports", stories = 2, days = 3, offset = 32 },
+  { id = "p3-iam",    squad = "plt-identity", theme = "Tenant region claims in tokens", stories = 3, days = 3, offset = 10 },
+  { id = "p3-ing",    squad = "col-ingest",   theme = "Region-aware ingestion routing", stories = 4, days = 3, after = ["p3-data"] },
+  { id = "p3-crw",    squad = "col-crawl",    theme = "Regional crawler egress", stories = 4, days = 3, offset = 10 },
+  { id = "p3-eng",    squad = "sco-engine",   theme = "Regional scoring workers", stories = 4, days = 3, after = ["p3-data"] },
+  { id = "p3-prt",    squad = "int-partners", theme = "Residency-aware connectors", stories = 3, days = 3, after = ["p3-data"] },
+  { id = "p3-rpt",    squad = "exp-reports",  theme = "Region-local report storage", stories = 3, days = 3, after = ["p3-data"] },
+  { id = "p3-api",    squad = "int-api",      theme = "Region header and routing", stories = 4, days = 3, after = ["p3-iam"] },
+  { id = "p3-web",    squad = "exp-web",      theme = "Residency settings UI", stories = 4, days = 3, after = ["p3-iam"] },
+  { id = "p3-onb",    squad = "exp-onboard",  theme = "Region picker at signup", stories = 2, days = 3, after = ["p3-web"] },
+  # standalone work
+  { id = "p3-l1",     squad = "plt-data",     theme = "Residency audit log", stories = 1, days = 4, offset = 8 },
+  { id = "p3-l2",     squad = "exp-onboard",  theme = "Residency copy review", stories = 1, days = 3, offset = 23 },
+  { id = "p3-l3",     squad = "col-signals",  theme = "Region tag on signal records", stories = 1, days = 3, offset = 14 },
+  { id = "p3-l4",     squad = "exp-reports",  theme = "Residency footnote in reports", stories = 1, days = 3, offset = 12 },
+]
