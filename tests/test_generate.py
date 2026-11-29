@@ -33,12 +33,33 @@ def cfg():
         return tomllib.load(f)
 
 
+with open(ROOT / "config" / "rules.toml", "rb") as _f:
+    RULES = tomllib.load(_f)
+
+
 def ts(s: str) -> datetime:
     return datetime.strptime(s, "%Y-%m-%dT%H:%M:%S.000%z")
 
 
 def d(s: str | None) -> date | None:
     return date.fromisoformat(s) if s else None
+
+
+def full_bdays_between(a: date, b: date) -> int:
+    """Business days strictly after a and strictly before b."""
+    return sum(1 for n in range(1, (b - a).days) if generate.is_bday(a + generate.DAY * n))
+
+
+def stall_limit(issue) -> int:
+    r1 = RULES["R1"]
+    itype = issue["fields"]["issuetype"]["name"]
+    if itype in r1["stall_by_type"]:
+        return r1["stall_by_type"][itype]
+    pts = issue["fields"]["customfield_10016"]
+    if pts is None:
+        return r1["stall_unestimated_days"]
+    bands = sorted((float(k), v) for k, v in r1["stall_by_points"].items())
+    return next((v for k, v in bands if pts <= k), bands[-1][1])
 
 
 def index(snap):
@@ -88,7 +109,9 @@ def test_org_shape(cfg):
 def test_jira_shape(snaps):
     s, _ = snaps
     snap = s[4]
-    assert 110 <= len(snap["issues"]) <= 130
+    assert 110 <= len(snap["issues"]) <= 140
+    assert {i["fields"]["issuetype"]["name"] for i in snap["issues"]} == {"Story", "Task", "Bug"}
+    assert {0.5, 1, 2, 3} <= {i["fields"]["customfield_10016"] for i in snap["issues"]}
     assert snap["isLast"] is True and len({i["key"] for i in snap["issues"]}) == len(snap["issues"])
     for i in snap["issues"]:
         f = i["fields"]
@@ -153,21 +176,43 @@ def unacked(snap):
             and "dep-ack" not in ix[a]["fields"]["labels"]}
 
 
-def stalled(snap, days=7):
+def stalled(snap):
+    """In-progress blockers quiet for at least their size's limit."""
     ix, now = index(snap), ts(snap["_radar"]["as_of"])
-    blockers = {a for a, _, _ in blocks(snap)}
     out = {}
-    for k in blockers:
+    for k in {a for a, _, _ in blocks(snap)}:
         i = ix[k]
         if cat(i) != "indeterminate":
             continue
-        last_status = max(ts(h["created"]) for h in i["changelog"]["histories"]
-                          if any(it["field"] == "status" for it in h["items"]))
-        quiet = min((now - ts(i["fields"]["updated"])).days, (now - last_status).days)
-        if quiet >= days:
+        quiet = full_bdays_between(ts(i["fields"]["updated"]).date(), now.date())
+        if quiet >= stall_limit(i):
             out[k] = quiet
-        # status alone should never sit still a week in this scenario
-        assert (now - last_status).days < days or k in out, k
+    return out
+
+
+def late_starts(snap):
+    """To Do blockers whose start date passed at least late_start_days ago."""
+    ix, today = index(snap), ts(snap["_radar"]["as_of"]).date()
+    out = {}
+    for k in {a for a, _, _ in blocks(snap)}:
+        start = d(ix[k]["fields"]["customfield_10015"])
+        if cat(ix[k]) == "new" and start and start < today:
+            late = full_bdays_between(start - generate.DAY, today)
+            if late >= RULES["R1"]["late_start_days"]:
+                out[k] = late
+    return out
+
+
+def big_blockers(snap):
+    ix, r8 = index(snap), RULES["R8"]
+    out = set()
+    for a, b, _ in blocks(snap):
+        pts = ix[a]["fields"]["customfield_10016"] or 0
+        if cat(ix[a]) == "done":
+            continue
+        urgent = ix[b]["fields"]["priority"]["name"] in r8["urgent_priorities"]
+        if pts >= r8["big_points"] or (urgent and pts >= r8["urgent_points"]):
+            out.add((a, b))
     return out
 
 
@@ -216,9 +261,43 @@ def test_p1_stalled_blocker(snaps, week):
     f = expected(exp, "R1")
     got = stalled(s[week])
     if week >= f["first_week"]:
-        assert got == {f["issue_keys"][0]: f["stalled_days_at_first_week"] + 7 * (week - f["first_week"])}
+        assert got == {f["issue_keys"][0]: f["quiet_business_days_at_first_week"] + 5 * (week - f["first_week"])}
     else:
         assert got == {}
+
+
+def test_in_flight_work_is_touched_daily(snaps):
+    s, exp = snaps
+    stall_key = expected(exp, "R1")["issue_keys"][0]
+    for snap in s.values():
+        now = ts(snap["_radar"]["as_of"]).date()
+        for i in snap["issues"]:
+            if cat(i) == "indeterminate" and i["key"] != stall_key:
+                assert full_bdays_between(ts(i["fields"]["updated"]).date(), now) == 0, i["key"]
+
+
+@pytest.mark.parametrize("week", WEEKS)
+def test_late_starts_trace_to_planted_roots(snaps, week):
+    """Late starts are knock-on effects: each waits on a planted root or another late start."""
+    s, exp = snaps
+    snap = s[week]
+    late = late_starts(snap)
+    roots = {expected(exp, "R1")["issue_keys"][0], expected(exp, "R2")["issue_keys"][0]}
+    ix = index(snap)
+    for k in late:
+        waits_on = {a for a, b, _ in blocks(snap) if b == k and cat(ix[a]) != "done"}
+        assert waits_on & (roots | set(late)), (k, waits_on)
+    if week < 4:
+        assert late == {}
+    else:
+        assert expected(exp, "R2")["issue_keys"][1] in late
+
+
+@pytest.mark.parametrize("week", WEEKS)
+def test_big_blockers(snaps, week):
+    s, exp = snaps
+    want = {tuple(f["issue_keys"]) for f in exp if f["rule"] == "R8" and week >= f["first_week"]}
+    assert big_blockers(s[week]) == want
 
 
 @pytest.mark.parametrize("week", WEEKS)
@@ -271,8 +350,7 @@ def test_hub_info(snaps, week):
     assert hubs(s[week]) == {expected(exp, "R7")["squad"]}
 
 
-def test_all_six_live_in_latest_week(snaps):
+def test_all_planted_live_in_latest_week(snaps):
     _, exp = snaps
-    required = [f for f in exp if f.get("required", True)]
-    assert sorted(f["problem"] for f in required) == [1, 2, 3, 4, 5, 6]
-    assert all(f["first_week"] <= 4 for f in required)
+    assert sorted(f["problem"] for f in exp) == list(range(1, 10))
+    assert all(f["first_week"] <= 4 for f in exp)

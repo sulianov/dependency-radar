@@ -35,7 +35,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:37f8a88b-3b8f-815e",
@@ -81,9 +82,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -231,7 +234,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3eb13b90-3924-23b8",
@@ -277,9 +281,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -313,9 +319,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -482,7 +490,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3eb13b90-3924-23b8",
@@ -528,9 +537,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -564,10 +575,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -713,8 +726,8 @@
    "fields": {
     "summary": "Signal schema v2 ingestion: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -733,7 +746,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3eb13b90-3924-23b8",
@@ -781,9 +795,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -817,9 +833,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -893,7 +911,7 @@
        "displayName": "Maya Lindqvist",
        "active": true
       },
-      "created": "2026-12-10T13:52:00.000+0000",
+      "created": "2026-12-09T17:02:00.000+0000",
       "items": [
        {
         "field": "labels",
@@ -1016,7 +1034,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:4b0dbb41-d453-a0ee",
@@ -1062,9 +1081,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -1212,7 +1233,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:d8f56413-580d-9a8d",
@@ -1258,9 +1280,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -1294,9 +1318,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -1463,7 +1489,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:0b1f9163-bacf-759c",
@@ -1509,9 +1536,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -1545,10 +1574,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -1694,8 +1725,8 @@
    "fields": {
     "summary": "v2 signal quality gates: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -1714,7 +1745,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:0b1f9163-bacf-759c",
@@ -1762,9 +1794,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -1798,9 +1832,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -1834,9 +1870,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -1948,7 +1986,7 @@
        "displayName": "Priya Natarajan",
        "active": true
       },
-      "created": "2026-12-15T16:34:00.000+0000",
+      "created": "2026-12-17T10:27:00.000+0000",
       "items": [
        {
         "field": "labels",
@@ -2052,7 +2090,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:8b8148f6-6b65-386e",
@@ -2098,9 +2137,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -2248,7 +2289,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:ce4a2bbd-28df-b2b9",
@@ -2294,9 +2336,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -2330,9 +2374,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -2499,7 +2545,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:47378190-cf36-de8a",
@@ -2545,9 +2592,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -2581,10 +2630,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -2730,8 +2781,8 @@
    "fields": {
     "summary": "Crawler v2 field capture: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -2750,7 +2801,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:ce4a2bbd-28df-b2b9",
@@ -2798,9 +2850,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -2834,9 +2888,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -2929,7 +2985,7 @@
        "displayName": "Tomas Reyes",
        "active": true
       },
-      "created": "2026-12-16T14:21:00.000+0000",
+      "created": "2026-12-15T10:28:00.000+0000",
       "items": [
        {
         "field": "labels",
@@ -3033,7 +3089,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:daf61a26-3b98-ddd1",
@@ -3079,9 +3136,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -3115,10 +3174,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -3151,10 +3212,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20101",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20101",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10118",
+       "key": "MOD-212",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10118",
+       "fields": {
+        "summary": "Model v2 input contract sign-off",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -3188,8 +3289,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 6,
-    "total": 6,
+    "maxResults": 7,
+    "total": 7,
     "histories": [
      {
       "id": "10013000",
@@ -3251,6 +3352,25 @@
      {
       "id": "10013003",
       "author": {
+       "accountId": "712020:93cd59bf-3139-b45e",
+       "displayName": "Daniel Okafor",
+       "active": true
+      },
+      "created": "2026-12-16T16:42:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "MOD-212",
+        "toString": "This issue is blocked by MOD-212"
+       }
+      ]
+     },
+     {
+      "id": "10013004",
+      "author": {
        "accountId": "712020:daf61a26-3b98-ddd1",
        "displayName": "Kofi Castro",
        "active": true
@@ -3269,7 +3389,7 @@
       ]
      },
      {
-      "id": "10013004",
+      "id": "10013005",
       "author": {
        "accountId": "712020:daf61a26-3b98-ddd1",
        "displayName": "Kofi Castro",
@@ -3289,7 +3409,7 @@
       ]
      },
      {
-      "id": "10013005",
+      "id": "10013006",
       "author": {
        "accountId": "712020:daf61a26-3b98-ddd1",
        "displayName": "Kofi Castro",
@@ -3339,7 +3459,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:daf61a26-3b98-ddd1",
@@ -3385,9 +3506,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -3421,9 +3544,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -3590,7 +3715,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:47294739-7412-a2bc",
@@ -3636,9 +3762,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -3672,10 +3800,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -3830,8 +3960,8 @@
    "fields": {
     "summary": "Model v2 calibration: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -3850,7 +3980,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:47294739-7412-a2bc",
@@ -3896,9 +4027,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -3932,9 +4065,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -4100,7 +4235,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:e059a0ee-b7c9-508e",
@@ -4146,9 +4282,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -4182,10 +4320,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -4218,10 +4358,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20102",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20102",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10119",
+       "key": "RUL-339",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10119",
+       "fields": {
+        "summary": "Factor weight rounding on legacy tenants",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "High",
+         "id": "2"
+        },
+        "issuetype": {
+         "id": "10003",
+         "name": "Bug"
         }
        }
       }
@@ -4255,8 +4435,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 6,
-    "total": 6,
+    "maxResults": 7,
+    "total": 7,
     "histories": [
      {
       "id": "10017000",
@@ -4284,6 +4464,25 @@
        "displayName": "Lukas Brandt",
        "active": true
       },
+      "created": "2026-12-10T12:15:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "RUL-339",
+        "toString": "This issue is blocked by RUL-339"
+       }
+      ]
+     },
+     {
+      "id": "10017002",
+      "author": {
+       "accountId": "712020:d7c524a5-c4b0-c6a7",
+       "displayName": "Lukas Brandt",
+       "active": true
+      },
       "created": "2026-12-14T12:41:00.000+0000",
       "items": [
        {
@@ -4297,7 +4496,7 @@
       ]
      },
      {
-      "id": "10017002",
+      "id": "10017003",
       "author": {
        "accountId": "712020:d7c524a5-c4b0-c6a7",
        "displayName": "Lukas Brandt",
@@ -4316,7 +4515,7 @@
       ]
      },
      {
-      "id": "10017003",
+      "id": "10017004",
       "author": {
        "accountId": "712020:e059a0ee-b7c9-508e",
        "displayName": "Finn Silva",
@@ -4336,7 +4535,7 @@
       ]
      },
      {
-      "id": "10017004",
+      "id": "10017005",
       "author": {
        "accountId": "712020:e059a0ee-b7c9-508e",
        "displayName": "Finn Silva",
@@ -4356,7 +4555,7 @@
       ]
      },
      {
-      "id": "10017005",
+      "id": "10017006",
       "author": {
        "accountId": "712020:e059a0ee-b7c9-508e",
        "displayName": "Finn Silva",
@@ -4406,7 +4605,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:d261a7ab-0837-ce17",
@@ -4452,9 +4652,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -4488,9 +4690,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -4657,7 +4861,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:d261a7ab-0837-ce17",
@@ -4703,9 +4908,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -4739,10 +4946,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -4897,8 +5106,8 @@
    "fields": {
     "summary": "Factor weights v2: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -4917,7 +5126,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:d261a7ab-0837-ce17",
@@ -4963,9 +5173,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -4999,9 +5211,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -5167,7 +5381,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:88bd6407-baa8-3eab",
@@ -5213,9 +5428,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -5249,10 +5466,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -5285,10 +5504,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20103",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20103",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10120",
+       "key": "ENG-274",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10120",
+       "fields": {
+        "summary": "v1 engine drops null factor weights",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "High",
+         "id": "2"
+        },
+        "issuetype": {
+         "id": "10003",
+         "name": "Bug"
         }
        }
       }
@@ -5321,8 +5580,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 4,
-    "total": 4,
+    "maxResults": 5,
+    "total": 5,
     "histories": [
      {
       "id": "10021000",
@@ -5384,6 +5643,25 @@
      {
       "id": "10021003",
       "author": {
+       "accountId": "712020:ab9099a4-4458-b3aa",
+       "displayName": "Hana Kobayashi",
+       "active": true
+      },
+      "created": "2026-12-15T15:02:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "ENG-274",
+        "toString": "This issue is blocked by ENG-274"
+       }
+      ]
+     },
+     {
+      "id": "10021004",
+      "author": {
        "accountId": "712020:88bd6407-baa8-3eab",
        "displayName": "Viktor Fontaine",
        "active": true
@@ -5432,7 +5710,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:b02b61c4-8e94-3838",
@@ -5478,9 +5757,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -5514,9 +5795,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -5622,7 +5905,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:b02b61c4-8e94-3838",
@@ -5668,9 +5952,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -5704,10 +5990,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -5782,8 +6070,8 @@
    "fields": {
     "summary": "Engine v2 scoring path: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -5802,7 +6090,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:b02b61c4-8e94-3838",
@@ -5815,7 +6104,7 @@
      "active": true
     },
     "created": "2026-12-10T13:10:00.000+0000",
-    "updated": "2026-12-14T14:11:00.000+0000",
+    "updated": "2026-12-15T10:15:00.000+0000",
     "resolutiondate": null,
     "duedate": "2027-02-22",
     "labels": [
@@ -5850,9 +6139,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -5886,9 +6177,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -5922,9 +6215,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -5958,9 +6253,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -6047,26 +6344,6 @@
      {
       "id": "10024003",
       "author": {
-       "accountId": "712020:ab9099a4-4458-b3aa",
-       "displayName": "Hana Kobayashi",
-       "active": true
-      },
-      "created": "2026-12-11T13:46:00.000+0000",
-      "items": [
-       {
-        "field": "labels",
-        "fieldtype": "jira",
-        "fieldId": "labels",
-        "from": null,
-        "fromString": "",
-        "to": null,
-        "toString": "dep-ack"
-       }
-      ]
-     },
-     {
-      "id": "10024004",
-      "author": {
        "accountId": "712020:8a0b3c33-21df-b92d",
        "displayName": "Jonas Weber",
        "active": true
@@ -6080,6 +6357,26 @@
         "fromString": null,
         "to": "WEB-150",
         "toString": "This issue blocks WEB-150"
+       }
+      ]
+     },
+     {
+      "id": "10024004",
+      "author": {
+       "accountId": "712020:ab9099a4-4458-b3aa",
+       "displayName": "Hana Kobayashi",
+       "active": true
+      },
+      "created": "2026-12-15T10:15:00.000+0000",
+      "items": [
+       {
+        "field": "labels",
+        "fieldtype": "jira",
+        "fieldId": "labels",
+        "from": null,
+        "fromString": "",
+        "to": null,
+        "toString": "dep-ack"
        }
       ]
      }
@@ -6114,7 +6411,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:30beb45f-1825-18d0",
@@ -6127,7 +6425,7 @@
      "active": true
     },
     "created": "2026-12-14T13:52:00.000+0000",
-    "updated": "2026-12-14T14:11:00.000+0000",
+    "updated": "2026-12-14T14:23:00.000+0000",
     "resolutiondate": null,
     "duedate": "2027-02-25",
     "labels": [],
@@ -6160,9 +6458,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -6196,10 +6496,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20104",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20104",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10121",
+       "key": "WEB-162",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10121",
+       "fields": {
+        "summary": "Score v2 copy sign-off",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+         "id": "10000",
+         "name": "To Do",
+         "statusCategory": {
+          "id": 2,
+          "key": "new",
+          "colorName": "blue-gray",
+          "name": "To Do"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -6222,8 +6562,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 2,
-    "total": 2,
+    "maxResults": 3,
+    "total": 3,
     "histories": [
      {
       "id": "10025000",
@@ -6262,6 +6602,25 @@
         "toString": "This issue is blocked by ENG-269"
        }
       ]
+     },
+     {
+      "id": "10025002",
+      "author": {
+       "accountId": "712020:8a0b3c33-21df-b92d",
+       "displayName": "Jonas Weber",
+       "active": true
+      },
+      "created": "2026-12-14T14:23:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "WEB-162",
+        "toString": "This issue is blocked by WEB-162"
+       }
+      ]
      }
     ]
    }
@@ -6294,7 +6653,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:5ab33edf-6c6f-693d",
@@ -6340,9 +6700,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -6376,10 +6738,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -6454,8 +6818,8 @@
    "fields": {
     "summary": "Score v2 UI and explainers: test and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -6474,7 +6838,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:5ab33edf-6c6f-693d",
@@ -6520,9 +6885,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -6556,9 +6923,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -6654,7 +7023,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:71710434-ceda-dc81",
@@ -6700,9 +7070,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -6736,10 +7108,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -6834,7 +7208,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:71710434-ceda-dc81",
@@ -6880,9 +7255,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -6916,9 +7293,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -7014,7 +7393,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:71710434-ceda-dc81",
@@ -7060,9 +7440,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -7096,10 +7478,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -7174,8 +7558,8 @@
    "fields": {
     "summary": "Score v2 in PDF reports: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -7194,7 +7578,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:dc96925e-1bf9-3fa7",
@@ -7240,9 +7625,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -7319,7 +7706,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:474a493b-ab42-7c44",
@@ -7365,9 +7753,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -7401,10 +7791,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -7499,7 +7891,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:0f1259e0-3a9b-1141",
@@ -7545,9 +7938,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -7581,9 +7976,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -7679,7 +8076,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:0f1259e0-3a9b-1141",
@@ -7725,9 +8123,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -7761,10 +8161,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -7839,8 +8241,8 @@
    "fields": {
     "summary": "Score-changed webhooks v2: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -7859,7 +8261,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:dc1110c1-5496-1223",
@@ -7905,9 +8308,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -7984,7 +8389,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:610461e3-008d-fc3d",
@@ -8030,10 +8436,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -8066,10 +8474,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -8144,8 +8554,8 @@
    "fields": {
     "summary": "v2 score onboarding tour: build and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -8164,7 +8574,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:f8102383-17e0-ed26",
@@ -8210,9 +8621,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -8289,7 +8702,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:f91e1d4c-ec1b-60e7",
@@ -8429,7 +8843,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "High",
+     "id": "2"
     },
     "assignee": {
      "accountId": "712020:a9488d99-3a57-c5e7",
@@ -8548,7 +8963,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:0dde29a6-ac61-a748",
@@ -8626,7 +9042,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:7fcd9eb1-6548-e27a",
@@ -8766,7 +9183,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:1c8eaee9-4b22-6f4c",
@@ -8812,9 +9230,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -8962,7 +9382,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:1c8eaee9-4b22-6f4c",
@@ -9008,9 +9429,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -9044,9 +9467,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -9213,7 +9638,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:4c66e0a8-d777-a392",
@@ -9259,9 +9685,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -9295,10 +9723,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -9444,8 +9874,8 @@
    "fields": {
     "summary": "Partner OAuth client credentials: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -9464,7 +9894,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:4c66e0a8-d777-a392",
@@ -9512,9 +9943,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -9548,9 +9981,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "High",
+         "id": "2"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -9584,9 +10019,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -9616,7 +10053,7 @@
       "completeDate": "2027-01-29T17:00:00.000+0000"
      }
     ],
-    "customfield_10016": 3,
+    "customfield_10016": 2,
     "customfield_10101": {
      "value": "Identity and Access",
      "id": "plt-identity"
@@ -9656,6 +10093,26 @@
      {
       "id": "10045001",
       "author": {
+       "accountId": "712020:c0398710-444e-c4c2",
+       "displayName": "Sofia Petrova",
+       "active": true
+      },
+      "created": "2026-12-16T13:57:00.000+0000",
+      "items": [
+       {
+        "field": "labels",
+        "fieldtype": "jira",
+        "fieldId": "labels",
+        "from": null,
+        "fromString": "",
+        "to": null,
+        "toString": "dep-ack"
+       }
+      ]
+     },
+     {
+      "id": "10045002",
+      "author": {
        "accountId": "712020:05628059-969b-8dcd",
        "displayName": "Nora Fitzgerald",
        "active": true
@@ -9673,7 +10130,7 @@
       ]
      },
      {
-      "id": "10045002",
+      "id": "10045003",
       "author": {
        "accountId": "712020:c0398710-444e-c4c2",
        "displayName": "Sofia Petrova",
@@ -9688,26 +10145,6 @@
         "fromString": null,
         "to": "IAM-361",
         "toString": "This issue is blocked by IAM-361"
-       }
-      ]
-     },
-     {
-      "id": "10045003",
-      "author": {
-       "accountId": "712020:c0398710-444e-c4c2",
-       "displayName": "Sofia Petrova",
-       "active": true
-      },
-      "created": "2026-12-18T17:24:00.000+0000",
-      "items": [
-       {
-        "field": "labels",
-        "fieldtype": "jira",
-        "fieldId": "labels",
-        "from": null,
-        "fromString": "",
-        "to": null,
-        "toString": "dep-ack"
        }
       ]
      },
@@ -9802,7 +10239,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:4eb93eff-3d4c-0ed4",
@@ -9848,9 +10286,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -9998,7 +10438,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:04fc6d82-1ca3-edd9",
@@ -10044,9 +10485,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -10080,10 +10523,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -10229,8 +10674,8 @@
    "fields": {
     "summary": "API gateway hardening: test and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -10249,7 +10694,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:04fc6d82-1ca3-edd9",
@@ -10297,9 +10743,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -10333,9 +10781,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -10418,7 +10868,7 @@
        "displayName": "Kwame Mensah",
        "active": true
       },
-      "created": "2026-12-22T16:45:00.000+0000",
+      "created": "2026-12-22T11:10:00.000+0000",
       "items": [
        {
         "field": "labels",
@@ -10522,7 +10972,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:382567b8-ff50-ff5e",
@@ -10568,9 +11019,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -10727,7 +11180,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:6dadd6c7-e5d7-9562",
@@ -10773,9 +11227,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -10809,9 +11265,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -10977,7 +11435,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:8fb5d27b-89fa-4343",
@@ -11023,9 +11482,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -11059,10 +11520,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -11167,8 +11630,8 @@
    "fields": {
     "summary": "Rate limiting and quotas: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -11187,7 +11650,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:7e570ddf-1745-c17a",
@@ -11235,9 +11699,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -11271,9 +11737,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "High",
+         "id": "2"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -11355,7 +11823,7 @@
        "displayName": "Aisha Rahman",
        "active": true
       },
-      "created": "2026-12-16T12:36:00.000+0000",
+      "created": "2026-12-17T15:09:00.000+0000",
       "items": [
        {
         "field": "labels",
@@ -11419,7 +11887,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "High",
+     "id": "2"
     },
     "assignee": {
      "accountId": "712020:8715a103-df57-9b49",
@@ -11465,9 +11934,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -11501,10 +11972,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -11537,10 +12010,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -11654,7 +12129,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:8715a103-df57-9b49",
@@ -11700,9 +12176,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "High",
+         "id": "2"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -11736,9 +12214,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -11834,7 +12314,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:79ac1b1e-f264-8cbf",
@@ -11880,9 +12361,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -11916,9 +12399,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12014,7 +12499,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:79ac1b1e-f264-8cbf",
@@ -12060,9 +12546,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12096,10 +12584,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -12174,8 +12664,8 @@
    "fields": {
     "summary": "Partner API v1 endpoints: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -12194,7 +12684,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:885f6e66-c40d-2031",
@@ -12207,7 +12698,7 @@
      "active": true
     },
     "created": "2026-12-15T11:53:00.000+0000",
-    "updated": "2026-12-17T14:55:00.000+0000",
+    "updated": "2026-12-16T13:22:00.000+0000",
     "resolutiondate": null,
     "duedate": "2027-03-05",
     "labels": [
@@ -12242,9 +12733,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12278,9 +12771,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12314,9 +12809,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12407,7 +12904,7 @@
        "displayName": "Elena Vasquez",
        "active": true
       },
-      "created": "2026-12-17T14:55:00.000+0000",
+      "created": "2026-12-16T13:22:00.000+0000",
       "items": [
        {
         "field": "labels",
@@ -12451,7 +12948,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:66245bfa-fec2-abf3",
@@ -12464,7 +12962,7 @@
      "active": true
     },
     "created": "2026-12-07T10:41:00.000+0000",
-    "updated": "2026-12-16T11:11:00.000+0000",
+    "updated": "2026-12-17T16:16:00.000+0000",
     "resolutiondate": null,
     "duedate": "2027-03-10",
     "labels": [],
@@ -12497,9 +12995,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12533,10 +13033,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20106",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20106",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10123",
+       "key": "PRT-281",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10123",
+       "fields": {
+        "summary": "Sandbox tenant naming sign-off",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+         "id": "10000",
+         "name": "To Do",
+         "statusCategory": {
+          "id": 2,
+          "key": "new",
+          "colorName": "blue-gray",
+          "name": "To Do"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -12559,8 +13099,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 2,
-    "total": 2,
+    "maxResults": 3,
+    "total": 3,
     "histories": [
      {
       "id": "10058000",
@@ -12599,6 +13139,25 @@
         "toString": "This issue blocks PRT-274"
        }
       ]
+     },
+     {
+      "id": "10058002",
+      "author": {
+       "accountId": "712020:f6e07cc0-3638-edcd",
+       "displayName": "Ravi Shah",
+       "active": true
+      },
+      "created": "2026-12-17T16:16:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "PRT-281",
+        "toString": "This issue is blocked by PRT-281"
+       }
+      ]
      }
     ]
    }
@@ -12631,7 +13190,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3f76be1d-3985-1064",
@@ -12677,9 +13237,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12713,9 +13275,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12811,7 +13375,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:702753a1-e64d-847f",
@@ -12857,9 +13422,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -12893,10 +13460,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -12971,8 +13540,8 @@
    "fields": {
     "summary": "Partner sandbox and connectors: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -12991,7 +13560,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:702753a1-e64d-847f",
@@ -13037,9 +13607,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -13116,7 +13688,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:38602ab6-01d7-122c",
@@ -13162,9 +13735,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -13198,10 +13773,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -13234,10 +13811,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20105",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20105",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10122",
+       "key": "EVT-217",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10122",
+       "fields": {
+        "summary": "Webhook retries ignore 429 responses",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "High",
+         "id": "2"
+        },
+        "issuetype": {
+         "id": "10003",
+         "name": "Bug"
         }
        }
       }
@@ -13271,8 +13888,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 6,
-    "total": 6,
+    "maxResults": 7,
+    "total": 7,
     "histories": [
      {
       "id": "10062000",
@@ -13319,6 +13936,25 @@
        "displayName": "Nora Fitzgerald",
        "active": true
       },
+      "created": "2026-12-17T17:00:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "EVT-217",
+        "toString": "This issue is blocked by EVT-217"
+       }
+      ]
+     },
+     {
+      "id": "10062003",
+      "author": {
+       "accountId": "712020:05628059-969b-8dcd",
+       "displayName": "Nora Fitzgerald",
+       "active": true
+      },
       "created": "2026-12-17T17:30:00.000+0000",
       "items": [
        {
@@ -13332,7 +13968,7 @@
       ]
      },
      {
-      "id": "10062003",
+      "id": "10062004",
       "author": {
        "accountId": "712020:38602ab6-01d7-122c",
        "displayName": "Ines Silva",
@@ -13352,7 +13988,7 @@
       ]
      },
      {
-      "id": "10062004",
+      "id": "10062005",
       "author": {
        "accountId": "712020:38602ab6-01d7-122c",
        "displayName": "Ines Silva",
@@ -13372,7 +14008,7 @@
       ]
      },
      {
-      "id": "10062005",
+      "id": "10062006",
       "author": {
        "accountId": "712020:38602ab6-01d7-122c",
        "displayName": "Ines Silva",
@@ -13422,7 +14058,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:38602ab6-01d7-122c",
@@ -13468,9 +14105,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -13504,9 +14143,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -13673,7 +14314,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:474a493b-ab42-7c44",
@@ -13719,9 +14361,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -13755,10 +14399,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -13902,8 +14548,8 @@
    "fields": {
     "summary": "Partner webhooks: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -13922,7 +14568,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:dc1110c1-5496-1223",
@@ -13968,9 +14615,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -14117,7 +14766,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3e351128-c8dc-7914",
@@ -14163,9 +14813,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -14199,10 +14851,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -14297,7 +14951,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3e351128-c8dc-7914",
@@ -14343,9 +14998,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -14379,9 +15036,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -14477,7 +15136,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3e351128-c8dc-7914",
@@ -14523,9 +15183,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -14559,10 +15221,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -14637,8 +15301,8 @@
    "fields": {
     "summary": "Partner portal pages: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -14657,7 +15321,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:5ab33edf-6c6f-693d",
@@ -14703,9 +15368,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -14782,7 +15449,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "High",
+     "id": "2"
     },
     "assignee": {
      "accountId": "712020:bb5e4bcf-7c69-d0e6",
@@ -14857,7 +15525,7 @@
        "displayName": "Carlos Castro",
        "active": true
       },
-      "created": "2027-02-03T11:59:00.000+0000",
+      "created": "2027-02-03T11:45:00.000+0000",
       "items": [
        {
         "field": "duedate",
@@ -14921,7 +15589,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:eb2263dd-0025-9954",
@@ -15070,7 +15739,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3f76be1d-3985-1064",
@@ -15169,7 +15839,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:382567b8-ff50-ff5e",
@@ -15309,7 +15980,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:eb2263dd-0025-9954",
@@ -15355,9 +16027,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -15377,7 +16051,7 @@
       "completeDate": "2027-01-15T17:00:00.000+0000"
      }
     ],
-    "customfield_10016": 5,
+    "customfield_10016": 3,
     "customfield_10101": {
      "value": "Infrastructure",
      "id": "plt-infra"
@@ -15505,7 +16179,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:4eb93eff-3d4c-0ed4",
@@ -15551,9 +16226,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -15587,10 +16264,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -15609,7 +16288,7 @@
       "completeDate": "2027-01-15T17:00:00.000+0000"
      }
     ],
-    "customfield_10016": 5,
+    "customfield_10016": 3,
     "customfield_10101": {
      "value": "Infrastructure",
      "id": "plt-infra"
@@ -15736,8 +16415,8 @@
    "fields": {
     "summary": "Region topology and network: test and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -15756,7 +16435,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:04fc6d82-1ca3-edd9",
@@ -15802,9 +16482,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -15838,9 +16520,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -15860,7 +16544,7 @@
       "completeDate": "2027-01-29T17:00:00.000+0000"
      }
     ],
-    "customfield_10016": 5,
+    "customfield_10016": 3,
     "customfield_10101": {
      "value": "Infrastructure",
      "id": "plt-infra"
@@ -16007,7 +16691,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:988c24c9-ff01-77d2",
@@ -16053,9 +16738,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16089,10 +16776,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20107",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20107",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10124",
+       "key": "DATA-379",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10124",
+       "fields": {
+        "summary": "Residency storage design review",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -16126,11 +16853,30 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 5,
-    "total": 5,
+    "maxResults": 6,
+    "total": 6,
     "histories": [
      {
       "id": "10077000",
+      "author": {
+       "accountId": "712020:dc713d96-1c11-2720",
+       "displayName": "Marco Bellini",
+       "active": true
+      },
+      "created": "2026-12-11T13:58:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "DATA-379",
+        "toString": "This issue is blocked by DATA-379"
+       }
+      ]
+     },
+     {
+      "id": "10077001",
       "author": {
        "accountId": "712020:dc713d96-1c11-2720",
        "displayName": "Marco Bellini",
@@ -16149,7 +16895,7 @@
       ]
      },
      {
-      "id": "10077001",
+      "id": "10077002",
       "author": {
        "accountId": "712020:dc713d96-1c11-2720",
        "displayName": "Marco Bellini",
@@ -16168,7 +16914,7 @@
       ]
      },
      {
-      "id": "10077002",
+      "id": "10077003",
       "author": {
        "accountId": "712020:988c24c9-ff01-77d2",
        "displayName": "Nadia Moreau",
@@ -16188,7 +16934,7 @@
       ]
      },
      {
-      "id": "10077003",
+      "id": "10077004",
       "author": {
        "accountId": "712020:988c24c9-ff01-77d2",
        "displayName": "Nadia Moreau",
@@ -16208,7 +16954,7 @@
       ]
      },
      {
-      "id": "10077004",
+      "id": "10077005",
       "author": {
        "accountId": "712020:988c24c9-ff01-77d2",
        "displayName": "Nadia Moreau",
@@ -16258,7 +17004,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:b88139b9-1d53-ae84",
@@ -16304,9 +17051,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16340,9 +17089,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16371,7 +17122,7 @@
       "endDate": "2027-02-12T17:00:00.000+0000"
      }
     ],
-    "customfield_10016": 5,
+    "customfield_10016": 3,
     "customfield_10101": {
      "value": "Data Platform",
      "id": "plt-data"
@@ -16518,7 +17269,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:b88139b9-1d53-ae84",
@@ -16564,9 +17316,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16600,10 +17354,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -16621,7 +17377,7 @@
       "endDate": "2027-02-12T17:00:00.000+0000"
      }
     ],
-    "customfield_10016": 5,
+    "customfield_10016": 3,
     "customfield_10101": {
      "value": "Data Platform",
      "id": "plt-data"
@@ -16708,8 +17464,8 @@
    "fields": {
     "summary": "Region-pinned storage: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -16728,7 +17484,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:988c24c9-ff01-77d2",
@@ -16776,9 +17533,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16812,9 +17571,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16848,9 +17609,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16884,9 +17647,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16920,9 +17685,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -16941,7 +17708,7 @@
       "endDate": "2027-02-12T17:00:00.000+0000"
      }
     ],
-    "customfield_10016": 8,
+    "customfield_10016": 2,
     "customfield_10101": {
      "value": "Data Platform",
      "id": "plt-data"
@@ -17019,6 +17786,26 @@
      {
       "id": "10080003",
       "author": {
+       "accountId": "712020:dc713d96-1c11-2720",
+       "displayName": "Marco Bellini",
+       "active": true
+      },
+      "created": "2026-12-17T17:26:00.000+0000",
+      "items": [
+       {
+        "field": "labels",
+        "fieldtype": "jira",
+        "fieldId": "labels",
+        "from": null,
+        "fromString": "",
+        "to": null,
+        "toString": "dep-ack"
+       }
+      ]
+     },
+     {
+      "id": "10080004",
+      "author": {
        "accountId": "712020:ab9099a4-4458-b3aa",
        "displayName": "Hana Kobayashi",
        "active": true
@@ -17032,26 +17819,6 @@
         "fromString": null,
         "to": "ENG-270",
         "toString": "This issue blocks ENG-270"
-       }
-      ]
-     },
-     {
-      "id": "10080004",
-      "author": {
-       "accountId": "712020:dc713d96-1c11-2720",
-       "displayName": "Marco Bellini",
-       "active": true
-      },
-      "created": "2026-12-18T12:54:00.000+0000",
-      "items": [
-       {
-        "field": "labels",
-        "fieldtype": "jira",
-        "fieldId": "labels",
-        "from": null,
-        "fromString": "",
-        "to": null,
-        "toString": "dep-ack"
        }
       ]
      },
@@ -17105,7 +17872,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:4eb93eff-3d4c-0ed4",
@@ -17151,10 +17919,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -17210,8 +17980,8 @@
    "fields": {
     "summary": "Regional object storage for exports: build and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -17230,7 +18000,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:04fc6d82-1ca3-edd9",
@@ -17276,17 +18047,19 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
       }
      },
      {
-      "id": "20101",
-      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20101",
+      "id": "20111",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20111",
       "type": {
        "id": "10000",
        "name": "Blocks",
@@ -17312,10 +18085,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -17348,7 +18123,7 @@
        "displayName": "Leila Haddad",
        "active": true
       },
-      "created": "2026-12-16T16:15:00.000+0000",
+      "created": "2026-12-09T10:30:00.000+0000",
       "items": [
        {
         "field": "Link",
@@ -17410,7 +18185,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:2dbc2134-81f7-e9a1",
@@ -17456,9 +18232,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -17606,7 +18384,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:4c66e0a8-d777-a392",
@@ -17652,9 +18431,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -17688,10 +18469,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -17837,8 +18620,8 @@
    "fields": {
     "summary": "Tenant region claims in tokens: test and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -17857,7 +18640,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:2dbc2134-81f7-e9a1",
@@ -17905,9 +18689,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -17941,9 +18727,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -17977,9 +18765,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -18081,7 +18871,7 @@
        "displayName": "Sofia Petrova",
        "active": true
       },
-      "created": "2026-12-15T16:55:00.000+0000",
+      "created": "2026-12-16T13:14:00.000+0000",
       "items": [
        {
         "field": "labels",
@@ -18185,7 +18975,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:972a8469-6c03-0822",
@@ -18231,9 +19022,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -18267,10 +19060,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20109",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20109",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10126",
+       "key": "ING-121",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10126",
+       "fields": {
+        "summary": "Ingest router mislabels EU tenants",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+         "id": "10000",
+         "name": "To Do",
+         "statusCategory": {
+          "id": 2,
+          "key": "new",
+          "colorName": "blue-gray",
+          "name": "To Do"
+         }
+        },
+        "priority": {
+         "name": "High",
+         "id": "2"
+        },
+        "issuetype": {
+         "id": "10003",
+         "name": "Bug"
         }
        }
       }
@@ -18293,8 +19126,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 2,
-    "total": 2,
+    "maxResults": 3,
+    "total": 3,
     "histories": [
      {
       "id": "10086000",
@@ -18317,6 +19150,25 @@
      },
      {
       "id": "10086001",
+      "author": {
+       "accountId": "712020:a3b1799d-1c80-0667",
+       "displayName": "Maya Lindqvist",
+       "active": true
+      },
+      "created": "2026-12-09T15:26:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "ING-121",
+        "toString": "This issue is blocked by ING-121"
+       }
+      ]
+     },
+     {
+      "id": "10086002",
       "author": {
        "accountId": "712020:a3b1799d-1c80-0667",
        "displayName": "Maya Lindqvist",
@@ -18365,7 +19217,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:ad3c2d6d-bd9c-e465",
@@ -18411,9 +19264,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -18447,9 +19302,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -18545,7 +19402,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:972a8469-6c03-0822",
@@ -18591,9 +19449,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -18627,10 +19487,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -18705,8 +19567,8 @@
    "fields": {
     "summary": "Region-aware ingestion routing: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -18725,7 +19587,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:ad3c2d6d-bd9c-e465",
@@ -18771,9 +19634,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -18850,7 +19715,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:8b8148f6-6b65-386e",
@@ -18896,9 +19762,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -19046,7 +19914,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:8b8148f6-6b65-386e",
@@ -19092,9 +19961,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -19128,9 +19999,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -19297,7 +20170,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:47378190-cf36-de8a",
@@ -19343,9 +20217,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -19379,10 +20255,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -19528,8 +20406,8 @@
    "fields": {
     "summary": "Regional crawler egress: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -19548,7 +20426,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:ce4a2bbd-28df-b2b9",
@@ -19594,9 +20473,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -19753,7 +20634,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:88bd6407-baa8-3eab",
@@ -19799,9 +20681,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -19835,10 +20719,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20110",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20110",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10127",
+       "key": "ENG-275",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10127",
+       "fields": {
+        "summary": "Regional worker capacity plan",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+         "id": "10000",
+         "name": "To Do",
+         "statusCategory": {
+          "id": 2,
+          "key": "new",
+          "colorName": "blue-gray",
+          "name": "To Do"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -19861,8 +20785,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 2,
-    "total": 2,
+    "maxResults": 3,
+    "total": 3,
     "histories": [
      {
       "id": "10094000",
@@ -19885,6 +20809,25 @@
      },
      {
       "id": "10094001",
+      "author": {
+       "accountId": "712020:ab9099a4-4458-b3aa",
+       "displayName": "Hana Kobayashi",
+       "active": true
+      },
+      "created": "2026-12-18T10:23:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "ENG-275",
+        "toString": "This issue is blocked by ENG-275"
+       }
+      ]
+     },
+     {
+      "id": "10094002",
       "author": {
        "accountId": "712020:ab9099a4-4458-b3aa",
        "displayName": "Hana Kobayashi",
@@ -19933,7 +20876,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:88bd6407-baa8-3eab",
@@ -19979,9 +20923,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -20015,9 +20961,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -20113,7 +21061,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:88bd6407-baa8-3eab",
@@ -20159,9 +21108,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -20195,10 +21146,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -20273,8 +21226,8 @@
    "fields": {
     "summary": "Regional scoring workers: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -20293,7 +21246,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:6123fdf7-451b-fd51",
@@ -20339,9 +21293,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -20418,7 +21374,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:702753a1-e64d-847f",
@@ -20464,9 +21421,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -20500,10 +21459,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -20598,7 +21559,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:66245bfa-fec2-abf3",
@@ -20644,9 +21606,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -20680,10 +21644,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -20758,8 +21724,8 @@
    "fields": {
     "summary": "Residency-aware connectors: test and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -20778,7 +21744,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:badcc32a-b09b-337e",
@@ -20824,9 +21791,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -20903,7 +21872,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:71710434-ceda-dc81",
@@ -20949,9 +21919,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -20985,10 +21957,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -21083,7 +22057,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:71710434-ceda-dc81",
@@ -21129,9 +22104,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -21165,10 +22142,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -21243,8 +22222,8 @@
    "fields": {
     "summary": "Region-local report storage: test and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -21263,7 +22242,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:474ebc19-766e-3ff3",
@@ -21276,7 +22256,7 @@
      "active": true
     },
     "created": "2026-12-08T09:56:00.000+0000",
-    "updated": "2026-12-16T16:15:00.000+0000",
+    "updated": "2026-12-11T15:36:00.000+0000",
     "resolutiondate": null,
     "duedate": "2027-03-02",
     "labels": [],
@@ -21309,17 +22289,19 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
       }
      },
      {
-      "id": "20101",
-      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20101",
+      "id": "20111",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20111",
       "type": {
        "id": "10000",
        "name": "Blocks",
@@ -21345,10 +22327,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -21381,15 +22365,15 @@
        "displayName": "Leila Haddad",
        "active": true
       },
-      "created": "2026-12-11T15:36:00.000+0000",
+      "created": "2026-12-09T10:30:00.000+0000",
       "items": [
        {
         "field": "Link",
         "fieldtype": "jira",
         "from": null,
         "fromString": null,
-        "to": "RPT-386",
-        "toString": "This issue is blocked by RPT-386"
+        "to": "INFRA-231",
+        "toString": "This issue is blocked by INFRA-231"
        }
       ]
      },
@@ -21400,15 +22384,15 @@
        "displayName": "Leila Haddad",
        "active": true
       },
-      "created": "2026-12-16T16:15:00.000+0000",
+      "created": "2026-12-11T15:36:00.000+0000",
       "items": [
        {
         "field": "Link",
         "fieldtype": "jira",
         "from": null,
         "fromString": null,
-        "to": "INFRA-231",
-        "toString": "This issue is blocked by INFRA-231"
+        "to": "RPT-386",
+        "toString": "This issue is blocked by RPT-386"
        }
       ]
      }
@@ -21443,7 +22427,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:79ac1b1e-f264-8cbf",
@@ -21489,9 +22474,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -21525,10 +22512,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -21703,7 +22692,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:8715a103-df57-9b49",
@@ -21749,9 +22739,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -21785,9 +22777,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -21953,7 +22947,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:885f6e66-c40d-2031",
@@ -21999,9 +22994,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -22035,10 +23032,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -22123,8 +23122,8 @@
    "fields": {
     "summary": "Region header and routing: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -22143,7 +23142,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:bb5e4bcf-7c69-d0e6",
@@ -22189,9 +23189,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -22278,7 +23280,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:5ab33edf-6c6f-693d",
@@ -22324,9 +23327,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -22360,10 +23365,50 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
+        }
+       }
+      }
+     },
+     {
+      "id": "20108",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20108",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "inwardIssue": {
+       "id": "10125",
+       "key": "WEB-163",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10125",
+       "fields": {
+        "summary": "Residency settings copy sign-off",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -22406,8 +23451,8 @@
    },
    "changelog": {
     "startAt": 0,
-    "maxResults": 5,
-    "total": 5,
+    "maxResults": 6,
+    "total": 6,
     "histories": [
      {
       "id": "10108000",
@@ -22450,6 +23495,25 @@
      {
       "id": "10108002",
       "author": {
+       "accountId": "712020:8a0b3c33-21df-b92d",
+       "displayName": "Jonas Weber",
+       "active": true
+      },
+      "created": "2026-12-16T15:29:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "WEB-163",
+        "toString": "This issue is blocked by WEB-163"
+       }
+      ]
+     },
+     {
+      "id": "10108003",
+      "author": {
        "accountId": "712020:5ab33edf-6c6f-693d",
        "displayName": "Wen Novak",
        "active": true
@@ -22468,7 +23532,7 @@
       ]
      },
      {
-      "id": "10108003",
+      "id": "10108004",
       "author": {
        "accountId": "712020:5ab33edf-6c6f-693d",
        "displayName": "Wen Novak",
@@ -22488,7 +23552,7 @@
       ]
      },
      {
-      "id": "10108004",
+      "id": "10108005",
       "author": {
        "accountId": "712020:5ab33edf-6c6f-693d",
        "displayName": "Wen Novak",
@@ -22538,7 +23602,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:3e351128-c8dc-7914",
@@ -22584,9 +23649,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -22620,9 +23687,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -22788,7 +23857,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:5ab33edf-6c6f-693d",
@@ -22834,9 +23904,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -22870,10 +23942,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -22958,8 +24032,8 @@
    "fields": {
     "summary": "Residency settings UI: roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -22978,7 +24052,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:0dde29a6-ac61-a748",
@@ -23024,9 +24099,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -23060,9 +24137,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -23168,7 +24247,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:f8102383-17e0-ed26",
@@ -23214,10 +24294,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -23250,10 +24332,12 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
-         "name": "Story"
+         "id": "10002",
+         "name": "Task"
         }
        }
       }
@@ -23328,8 +24412,8 @@
    "fields": {
     "summary": "Region picker at signup: build and roll out",
     "issuetype": {
-     "id": "10001",
-     "name": "Story",
+     "id": "10002",
+     "name": "Task",
      "subtask": false
     },
     "project": {
@@ -23348,7 +24432,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:dd59ba71-66aa-e706",
@@ -23394,9 +24479,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -23473,7 +24560,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:988c24c9-ff01-77d2",
@@ -23623,7 +24711,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:f8102383-17e0-ed26",
@@ -23698,7 +24787,7 @@
        "displayName": "Sami Abara",
        "active": true
       },
-      "created": "2027-02-05T11:50:00.000+0000",
+      "created": "2027-02-05T11:56:00.000+0000",
       "items": [
        {
         "field": "duedate",
@@ -23742,7 +24831,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": {
      "accountId": "712020:0b1f9163-bacf-759c",
@@ -23882,7 +24972,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "High",
+     "id": "2"
     },
     "assignee": {
      "accountId": "712020:71710434-ceda-dc81",
@@ -23998,6 +25089,1591 @@
    "expand": "operations,changelog",
    "id": "10118",
    "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10118",
+   "key": "MOD-212",
+   "fields": {
+    "summary": "Model v2 input contract sign-off",
+    "issuetype": {
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "project": {
+     "key": "MOD",
+     "name": "Scoring Models"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+     "id": "10002",
+     "name": "Done",
+     "statusCategory": {
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+     }
+    },
+    "priority": {
+     "name": "Medium",
+     "id": "3"
+    },
+    "assignee": {
+     "accountId": "712020:daf61a26-3b98-ddd1",
+     "displayName": "Kofi Castro",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:93cd59bf-3139-b45e",
+     "displayName": "Daniel Okafor",
+     "active": true
+    },
+    "created": "2026-12-16T16:15:00.000+0000",
+    "updated": "2027-01-19T16:08:00.000+0000",
+    "resolutiondate": "2027-01-19T16:08:00.000+0000",
+    "duedate": "2027-01-19",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20101",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20101",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10013",
+       "key": "MOD-207",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10013",
+       "fields": {
+        "summary": "Model v2 calibration: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-01-19",
+    "customfield_10020": [
+     {
+      "id": 402,
+      "name": "MOD Sprint 2",
+      "state": "closed",
+      "boardId": 4,
+      "goal": "",
+      "startDate": "2027-01-18T07:00:00.000+0000",
+      "endDate": "2027-01-29T17:00:00.000+0000",
+      "completeDate": "2027-01-29T17:00:00.000+0000"
+     }
+    ],
+    "customfield_10016": 0.5,
+    "customfield_10101": {
+     "value": "Scoring Models",
+     "id": "sco-models"
+    },
+    "customfield_10102": {
+     "value": "Scoring"
+    },
+    "customfield_10103": {
+     "value": "Scoring v2 rollout",
+     "id": "P1"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 3,
+    "total": 3,
+    "histories": [
+     {
+      "id": "10118000",
+      "author": {
+       "accountId": "712020:93cd59bf-3139-b45e",
+       "displayName": "Daniel Okafor",
+       "active": true
+      },
+      "created": "2026-12-16T16:42:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "MOD-207",
+        "toString": "This issue blocks MOD-207"
+       }
+      ]
+     },
+     {
+      "id": "10118001",
+      "author": {
+       "accountId": "712020:daf61a26-3b98-ddd1",
+       "displayName": "Kofi Castro",
+       "active": true
+      },
+      "created": "2027-01-19T09:59:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "10000",
+        "fromString": "To Do",
+        "to": "3",
+        "toString": "In Progress"
+       }
+      ]
+     },
+     {
+      "id": "10118002",
+      "author": {
+       "accountId": "712020:daf61a26-3b98-ddd1",
+       "displayName": "Kofi Castro",
+       "active": true
+      },
+      "created": "2027-01-19T16:08:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "3",
+        "fromString": "In Progress",
+        "to": "10002",
+        "toString": "Done"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10119",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10119",
+   "key": "RUL-339",
+   "fields": {
+    "summary": "Factor weight rounding on legacy tenants",
+    "issuetype": {
+     "id": "10003",
+     "name": "Bug",
+     "subtask": false
+    },
+    "project": {
+     "key": "RUL",
+     "name": "Rules and Factors"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+     "id": "10002",
+     "name": "Done",
+     "statusCategory": {
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+     }
+    },
+    "priority": {
+     "name": "High",
+     "id": "2"
+    },
+    "assignee": {
+     "accountId": "712020:d261a7ab-0837-ce17",
+     "displayName": "Bea Holm",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:d7c524a5-c4b0-c6a7",
+     "displayName": "Lukas Brandt",
+     "active": true
+    },
+    "created": "2026-12-10T11:55:00.000+0000",
+    "updated": "2027-01-19T16:05:00.000+0000",
+    "resolutiondate": "2027-01-19T16:05:00.000+0000",
+    "duedate": "2027-01-19",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20102",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20102",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10017",
+       "key": "RUL-334",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10017",
+       "fields": {
+        "summary": "Factor weights v2: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-01-18",
+    "customfield_10020": [
+     {
+      "id": 602,
+      "name": "RUL Sprint 2",
+      "state": "closed",
+      "boardId": 6,
+      "goal": "",
+      "startDate": "2027-01-18T07:00:00.000+0000",
+      "endDate": "2027-01-29T17:00:00.000+0000",
+      "completeDate": "2027-01-29T17:00:00.000+0000"
+     }
+    ],
+    "customfield_10016": null,
+    "customfield_10101": {
+     "value": "Rules and Factors",
+     "id": "sco-rules"
+    },
+    "customfield_10102": {
+     "value": "Scoring"
+    },
+    "customfield_10103": {
+     "value": "Scoring v2 rollout",
+     "id": "P1"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 3,
+    "total": 3,
+    "histories": [
+     {
+      "id": "10119000",
+      "author": {
+       "accountId": "712020:d7c524a5-c4b0-c6a7",
+       "displayName": "Lukas Brandt",
+       "active": true
+      },
+      "created": "2026-12-10T12:15:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "RUL-334",
+        "toString": "This issue blocks RUL-334"
+       }
+      ]
+     },
+     {
+      "id": "10119001",
+      "author": {
+       "accountId": "712020:d261a7ab-0837-ce17",
+       "displayName": "Bea Holm",
+       "active": true
+      },
+      "created": "2027-01-18T10:56:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "10000",
+        "fromString": "To Do",
+        "to": "3",
+        "toString": "In Progress"
+       }
+      ]
+     },
+     {
+      "id": "10119002",
+      "author": {
+       "accountId": "712020:d261a7ab-0837-ce17",
+       "displayName": "Bea Holm",
+       "active": true
+      },
+      "created": "2027-01-19T16:05:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "3",
+        "fromString": "In Progress",
+        "to": "10002",
+        "toString": "Done"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10120",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10120",
+   "key": "ENG-274",
+   "fields": {
+    "summary": "v1 engine drops null factor weights",
+    "issuetype": {
+     "id": "10003",
+     "name": "Bug",
+     "subtask": false
+    },
+    "project": {
+     "key": "ENG",
+     "name": "Scoring Engine"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+     "id": "10002",
+     "name": "Done",
+     "statusCategory": {
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+     }
+    },
+    "priority": {
+     "name": "High",
+     "id": "2"
+    },
+    "assignee": {
+     "accountId": "712020:6123fdf7-451b-fd51",
+     "displayName": "Farah Ortiz",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:ab9099a4-4458-b3aa",
+     "displayName": "Hana Kobayashi",
+     "active": true
+    },
+    "created": "2026-12-15T14:59:00.000+0000",
+    "updated": "2027-02-04T16:14:00.000+0000",
+    "resolutiondate": "2027-02-04T16:14:00.000+0000",
+    "duedate": "2027-02-04",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20103",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20103",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10021",
+       "key": "ENG-266",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10021",
+       "fields": {
+        "summary": "Engine v2 scoring path: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/3",
+         "id": "3",
+         "name": "In Progress",
+         "statusCategory": {
+          "id": 4,
+          "key": "indeterminate",
+          "colorName": "yellow",
+          "name": "In Progress"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-02-03",
+    "customfield_10020": [
+     {
+      "id": 503,
+      "name": "ENG Sprint 3",
+      "state": "active",
+      "boardId": 5,
+      "goal": "",
+      "startDate": "2027-02-01T07:00:00.000+0000",
+      "endDate": "2027-02-12T17:00:00.000+0000"
+     }
+    ],
+    "customfield_10016": null,
+    "customfield_10101": {
+     "value": "Scoring Engine",
+     "id": "sco-engine"
+    },
+    "customfield_10102": {
+     "value": "Scoring"
+    },
+    "customfield_10103": {
+     "value": "Scoring v2 rollout",
+     "id": "P1"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 3,
+    "total": 3,
+    "histories": [
+     {
+      "id": "10120000",
+      "author": {
+       "accountId": "712020:ab9099a4-4458-b3aa",
+       "displayName": "Hana Kobayashi",
+       "active": true
+      },
+      "created": "2026-12-15T15:02:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "ENG-266",
+        "toString": "This issue blocks ENG-266"
+       }
+      ]
+     },
+     {
+      "id": "10120001",
+      "author": {
+       "accountId": "712020:6123fdf7-451b-fd51",
+       "displayName": "Farah Ortiz",
+       "active": true
+      },
+      "created": "2027-02-03T11:20:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "10000",
+        "fromString": "To Do",
+        "to": "3",
+        "toString": "In Progress"
+       }
+      ]
+     },
+     {
+      "id": "10120002",
+      "author": {
+       "accountId": "712020:6123fdf7-451b-fd51",
+       "displayName": "Farah Ortiz",
+       "active": true
+      },
+      "created": "2027-02-04T16:14:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "3",
+        "fromString": "In Progress",
+        "to": "10002",
+        "toString": "Done"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10121",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10121",
+   "key": "WEB-162",
+   "fields": {
+    "summary": "Score v2 copy sign-off",
+    "issuetype": {
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "project": {
+     "key": "WEB",
+     "name": "Web App"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+     "id": "10000",
+     "name": "To Do",
+     "statusCategory": {
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+     }
+    },
+    "priority": {
+     "name": "Medium",
+     "id": "3"
+    },
+    "assignee": {
+     "accountId": "712020:30beb45f-1825-18d0",
+     "displayName": "Ben Novak",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:8a0b3c33-21df-b92d",
+     "displayName": "Jonas Weber",
+     "active": true
+    },
+    "created": "2026-12-11T13:53:00.000+0000",
+    "updated": "2026-12-14T14:23:00.000+0000",
+    "resolutiondate": null,
+    "duedate": "2027-02-22",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20104",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20104",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10025",
+       "key": "WEB-150",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10025",
+       "fields": {
+        "summary": "Score v2 UI and explainers: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+         "id": "10000",
+         "name": "To Do",
+         "statusCategory": {
+          "id": 2,
+          "key": "new",
+          "colorName": "blue-gray",
+          "name": "To Do"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-02-22",
+    "customfield_10020": null,
+    "customfield_10016": 1,
+    "customfield_10101": {
+     "value": "Web App",
+     "id": "exp-web"
+    },
+    "customfield_10102": {
+     "value": "Experience"
+    },
+    "customfield_10103": {
+     "value": "Scoring v2 rollout",
+     "id": "P1"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 1,
+    "total": 1,
+    "histories": [
+     {
+      "id": "10121000",
+      "author": {
+       "accountId": "712020:8a0b3c33-21df-b92d",
+       "displayName": "Jonas Weber",
+       "active": true
+      },
+      "created": "2026-12-14T14:23:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "WEB-150",
+        "toString": "This issue blocks WEB-150"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10122",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10122",
+   "key": "EVT-217",
+   "fields": {
+    "summary": "Webhook retries ignore 429 responses",
+    "issuetype": {
+     "id": "10003",
+     "name": "Bug",
+     "subtask": false
+    },
+    "project": {
+     "key": "EVT",
+     "name": "Events and Webhooks"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+     "id": "10002",
+     "name": "Done",
+     "statusCategory": {
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+     }
+    },
+    "priority": {
+     "name": "High",
+     "id": "2"
+    },
+    "assignee": {
+     "accountId": "712020:dc1110c1-5496-1223",
+     "displayName": "Eva Berg",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:05628059-969b-8dcd",
+     "displayName": "Nora Fitzgerald",
+     "active": true
+    },
+    "created": "2026-12-17T16:22:00.000+0000",
+    "updated": "2027-01-19T16:42:00.000+0000",
+    "resolutiondate": "2027-01-19T16:42:00.000+0000",
+    "duedate": "2027-01-19",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20105",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20105",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10062",
+       "key": "EVT-213",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10062",
+       "fields": {
+        "summary": "Partner webhooks: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-01-18",
+    "customfield_10020": [
+     {
+      "id": 1302,
+      "name": "EVT Sprint 2",
+      "state": "closed",
+      "boardId": 13,
+      "goal": "",
+      "startDate": "2027-01-18T07:00:00.000+0000",
+      "endDate": "2027-01-29T17:00:00.000+0000",
+      "completeDate": "2027-01-29T17:00:00.000+0000"
+     }
+    ],
+    "customfield_10016": null,
+    "customfield_10101": {
+     "value": "Events and Webhooks",
+     "id": "int-events"
+    },
+    "customfield_10102": {
+     "value": "Integrations"
+    },
+    "customfield_10103": {
+     "value": "Partner API GA",
+     "id": "P2"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 3,
+    "total": 3,
+    "histories": [
+     {
+      "id": "10122000",
+      "author": {
+       "accountId": "712020:05628059-969b-8dcd",
+       "displayName": "Nora Fitzgerald",
+       "active": true
+      },
+      "created": "2026-12-17T17:00:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "EVT-213",
+        "toString": "This issue blocks EVT-213"
+       }
+      ]
+     },
+     {
+      "id": "10122001",
+      "author": {
+       "accountId": "712020:dc1110c1-5496-1223",
+       "displayName": "Eva Berg",
+       "active": true
+      },
+      "created": "2027-01-18T09:40:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "10000",
+        "fromString": "To Do",
+        "to": "3",
+        "toString": "In Progress"
+       }
+      ]
+     },
+     {
+      "id": "10122002",
+      "author": {
+       "accountId": "712020:dc1110c1-5496-1223",
+       "displayName": "Eva Berg",
+       "active": true
+      },
+      "created": "2027-01-19T16:42:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "3",
+        "fromString": "In Progress",
+        "to": "10002",
+        "toString": "Done"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10123",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10123",
+   "key": "PRT-281",
+   "fields": {
+    "summary": "Sandbox tenant naming sign-off",
+    "issuetype": {
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "project": {
+     "key": "PRT",
+     "name": "Partner Connectors"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+     "id": "10000",
+     "name": "To Do",
+     "statusCategory": {
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+     }
+    },
+    "priority": {
+     "name": "Medium",
+     "id": "3"
+    },
+    "assignee": {
+     "accountId": "712020:66245bfa-fec2-abf3",
+     "displayName": "Yara Jensen",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:f6e07cc0-3638-edcd",
+     "displayName": "Ravi Shah",
+     "active": true
+    },
+    "created": "2026-12-17T15:29:00.000+0000",
+    "updated": "2026-12-17T16:16:00.000+0000",
+    "resolutiondate": null,
+    "duedate": "2027-03-05",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20106",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20106",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10058",
+       "key": "PRT-273",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10058",
+       "fields": {
+        "summary": "Partner sandbox and connectors: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+         "id": "10000",
+         "name": "To Do",
+         "statusCategory": {
+          "id": 2,
+          "key": "new",
+          "colorName": "blue-gray",
+          "name": "To Do"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-03-05",
+    "customfield_10020": null,
+    "customfield_10016": 0.5,
+    "customfield_10101": {
+     "value": "Partner Connectors",
+     "id": "int-partners"
+    },
+    "customfield_10102": {
+     "value": "Integrations"
+    },
+    "customfield_10103": {
+     "value": "Partner API GA",
+     "id": "P2"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 1,
+    "total": 1,
+    "histories": [
+     {
+      "id": "10123000",
+      "author": {
+       "accountId": "712020:f6e07cc0-3638-edcd",
+       "displayName": "Ravi Shah",
+       "active": true
+      },
+      "created": "2026-12-17T16:16:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "PRT-273",
+        "toString": "This issue blocks PRT-273"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10124",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10124",
+   "key": "DATA-379",
+   "fields": {
+    "summary": "Residency storage design review",
+    "issuetype": {
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "project": {
+     "key": "DATA",
+     "name": "Data Platform"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+     "id": "10002",
+     "name": "Done",
+     "statusCategory": {
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+     }
+    },
+    "priority": {
+     "name": "Medium",
+     "id": "3"
+    },
+    "assignee": {
+     "accountId": "712020:6c12ace8-98ae-1043",
+     "displayName": "Ben Varga",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:dc713d96-1c11-2720",
+     "displayName": "Marco Bellini",
+     "active": true
+    },
+    "created": "2026-12-10T15:14:00.000+0000",
+    "updated": "2027-01-22T16:16:00.000+0000",
+    "resolutiondate": "2027-01-22T16:16:00.000+0000",
+    "duedate": "2027-01-22",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20107",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20107",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10077",
+       "key": "DATA-374",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10077",
+       "fields": {
+        "summary": "Region-pinned storage: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-01-22",
+    "customfield_10020": [
+     {
+      "id": 802,
+      "name": "DATA Sprint 2",
+      "state": "closed",
+      "boardId": 8,
+      "goal": "",
+      "startDate": "2027-01-18T07:00:00.000+0000",
+      "endDate": "2027-01-29T17:00:00.000+0000",
+      "completeDate": "2027-01-29T17:00:00.000+0000"
+     }
+    ],
+    "customfield_10016": 1,
+    "customfield_10101": {
+     "value": "Data Platform",
+     "id": "plt-data"
+    },
+    "customfield_10102": {
+     "value": "Platform"
+    },
+    "customfield_10103": {
+     "value": "Tenant data residency",
+     "id": "P3"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 3,
+    "total": 3,
+    "histories": [
+     {
+      "id": "10124000",
+      "author": {
+       "accountId": "712020:dc713d96-1c11-2720",
+       "displayName": "Marco Bellini",
+       "active": true
+      },
+      "created": "2026-12-11T13:58:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "DATA-374",
+        "toString": "This issue blocks DATA-374"
+       }
+      ]
+     },
+     {
+      "id": "10124001",
+      "author": {
+       "accountId": "712020:6c12ace8-98ae-1043",
+       "displayName": "Ben Varga",
+       "active": true
+      },
+      "created": "2027-01-22T10:29:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "10000",
+        "fromString": "To Do",
+        "to": "3",
+        "toString": "In Progress"
+       }
+      ]
+     },
+     {
+      "id": "10124002",
+      "author": {
+       "accountId": "712020:6c12ace8-98ae-1043",
+       "displayName": "Ben Varga",
+       "active": true
+      },
+      "created": "2027-01-22T16:16:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "3",
+        "fromString": "In Progress",
+        "to": "10002",
+        "toString": "Done"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10125",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10125",
+   "key": "WEB-163",
+   "fields": {
+    "summary": "Residency settings copy sign-off",
+    "issuetype": {
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "project": {
+     "key": "WEB",
+     "name": "Web App"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+     "id": "10002",
+     "name": "Done",
+     "statusCategory": {
+      "id": 3,
+      "key": "done",
+      "colorName": "green",
+      "name": "Done"
+     }
+    },
+    "priority": {
+     "name": "Medium",
+     "id": "3"
+    },
+    "assignee": {
+     "accountId": "712020:0dde29a6-ac61-a748",
+     "displayName": "Pia Xu",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:8a0b3c33-21df-b92d",
+     "displayName": "Jonas Weber",
+     "active": true
+    },
+    "created": "2026-12-16T15:24:00.000+0000",
+    "updated": "2027-01-28T16:56:00.000+0000",
+    "resolutiondate": "2027-01-28T16:56:00.000+0000",
+    "duedate": "2027-01-28",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20108",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20108",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10108",
+       "key": "WEB-158",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10108",
+       "fields": {
+        "summary": "Residency settings UI: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10002",
+         "id": "10002",
+         "name": "Done",
+         "statusCategory": {
+          "id": 3,
+          "key": "done",
+          "colorName": "green",
+          "name": "Done"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-01-28",
+    "customfield_10020": [
+     {
+      "id": 1402,
+      "name": "WEB Sprint 2",
+      "state": "closed",
+      "boardId": 14,
+      "goal": "",
+      "startDate": "2027-01-18T07:00:00.000+0000",
+      "endDate": "2027-01-29T17:00:00.000+0000",
+      "completeDate": "2027-01-29T17:00:00.000+0000"
+     }
+    ],
+    "customfield_10016": 0.5,
+    "customfield_10101": {
+     "value": "Web App",
+     "id": "exp-web"
+    },
+    "customfield_10102": {
+     "value": "Experience"
+    },
+    "customfield_10103": {
+     "value": "Tenant data residency",
+     "id": "P3"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 3,
+    "total": 3,
+    "histories": [
+     {
+      "id": "10125000",
+      "author": {
+       "accountId": "712020:8a0b3c33-21df-b92d",
+       "displayName": "Jonas Weber",
+       "active": true
+      },
+      "created": "2026-12-16T15:29:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "WEB-158",
+        "toString": "This issue blocks WEB-158"
+       }
+      ]
+     },
+     {
+      "id": "10125001",
+      "author": {
+       "accountId": "712020:0dde29a6-ac61-a748",
+       "displayName": "Pia Xu",
+       "active": true
+      },
+      "created": "2027-01-28T11:52:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "10000",
+        "fromString": "To Do",
+        "to": "3",
+        "toString": "In Progress"
+       }
+      ]
+     },
+     {
+      "id": "10125002",
+      "author": {
+       "accountId": "712020:0dde29a6-ac61-a748",
+       "displayName": "Pia Xu",
+       "active": true
+      },
+      "created": "2027-01-28T16:56:00.000+0000",
+      "items": [
+       {
+        "field": "status",
+        "fieldtype": "jira",
+        "fieldId": "status",
+        "from": "3",
+        "fromString": "In Progress",
+        "to": "10002",
+        "toString": "Done"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10126",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10126",
+   "key": "ING-121",
+   "fields": {
+    "summary": "Ingest router mislabels EU tenants",
+    "issuetype": {
+     "id": "10003",
+     "name": "Bug",
+     "subtask": false
+    },
+    "project": {
+     "key": "ING",
+     "name": "Ingestion"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+     "id": "10000",
+     "name": "To Do",
+     "statusCategory": {
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+     }
+    },
+    "priority": {
+     "name": "High",
+     "id": "2"
+    },
+    "assignee": {
+     "accountId": "712020:3eb13b90-3924-23b8",
+     "displayName": "Zane Ito",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:a3b1799d-1c80-0667",
+     "displayName": "Maya Lindqvist",
+     "active": true
+    },
+    "created": "2026-12-09T14:55:00.000+0000",
+    "updated": "2026-12-09T15:26:00.000+0000",
+    "resolutiondate": null,
+    "duedate": "2027-02-17",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20109",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20109",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10086",
+       "key": "ING-117",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10086",
+       "fields": {
+        "summary": "Region-aware ingestion routing: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+         "id": "10000",
+         "name": "To Do",
+         "statusCategory": {
+          "id": 2,
+          "key": "new",
+          "colorName": "blue-gray",
+          "name": "To Do"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-02-17",
+    "customfield_10020": null,
+    "customfield_10016": null,
+    "customfield_10101": {
+     "value": "Ingestion",
+     "id": "col-ingest"
+    },
+    "customfield_10102": {
+     "value": "Collection"
+    },
+    "customfield_10103": {
+     "value": "Tenant data residency",
+     "id": "P3"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 1,
+    "total": 1,
+    "histories": [
+     {
+      "id": "10126000",
+      "author": {
+       "accountId": "712020:a3b1799d-1c80-0667",
+       "displayName": "Maya Lindqvist",
+       "active": true
+      },
+      "created": "2026-12-09T15:26:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "ING-117",
+        "toString": "This issue blocks ING-117"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10127",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10127",
+   "key": "ENG-275",
+   "fields": {
+    "summary": "Regional worker capacity plan",
+    "issuetype": {
+     "id": "10002",
+     "name": "Task",
+     "subtask": false
+    },
+    "project": {
+     "key": "ENG",
+     "name": "Scoring Engine"
+    },
+    "status": {
+     "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+     "id": "10000",
+     "name": "To Do",
+     "statusCategory": {
+      "id": 2,
+      "key": "new",
+      "colorName": "blue-gray",
+      "name": "To Do"
+     }
+    },
+    "priority": {
+     "name": "Medium",
+     "id": "3"
+    },
+    "assignee": {
+     "accountId": "712020:b02b61c4-8e94-3838",
+     "displayName": "Finn Ueda",
+     "active": true
+    },
+    "reporter": {
+     "accountId": "712020:ab9099a4-4458-b3aa",
+     "displayName": "Hana Kobayashi",
+     "active": true
+    },
+    "created": "2026-12-08T16:00:00.000+0000",
+    "updated": "2026-12-18T10:23:00.000+0000",
+    "resolutiondate": null,
+    "duedate": "2027-02-17",
+    "labels": [],
+    "issuelinks": [
+     {
+      "id": "20110",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20110",
+      "type": {
+       "id": "10000",
+       "name": "Blocks",
+       "inward": "is blocked by",
+       "outward": "blocks",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
+      },
+      "outwardIssue": {
+       "id": "10094",
+       "key": "ENG-270",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10094",
+       "fields": {
+        "summary": "Regional scoring workers: design and contract",
+        "status": {
+         "self": "https://radar-demo.atlassian.net/rest/api/3/status/10000",
+         "id": "10000",
+         "name": "To Do",
+         "statusCategory": {
+          "id": 2,
+          "key": "new",
+          "colorName": "blue-gray",
+          "name": "To Do"
+         }
+        },
+        "priority": {
+         "name": "Medium",
+         "id": "3"
+        },
+        "issuetype": {
+         "id": "10001",
+         "name": "Story"
+        }
+       }
+      }
+     }
+    ],
+    "customfield_10015": "2027-02-16",
+    "customfield_10020": null,
+    "customfield_10016": 1,
+    "customfield_10101": {
+     "value": "Scoring Engine",
+     "id": "sco-engine"
+    },
+    "customfield_10102": {
+     "value": "Scoring"
+    },
+    "customfield_10103": {
+     "value": "Tenant data residency",
+     "id": "P3"
+    }
+   },
+   "changelog": {
+    "startAt": 0,
+    "maxResults": 1,
+    "total": 1,
+    "histories": [
+     {
+      "id": "10127000",
+      "author": {
+       "accountId": "712020:ab9099a4-4458-b3aa",
+       "displayName": "Hana Kobayashi",
+       "active": true
+      },
+      "created": "2026-12-18T10:23:00.000+0000",
+      "items": [
+       {
+        "field": "Link",
+        "fieldtype": "jira",
+        "from": null,
+        "fromString": null,
+        "to": "ENG-270",
+        "toString": "This issue blocks ENG-270"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "expand": "operations,changelog",
+   "id": "10128",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10128",
    "key": "IAM-366",
    "fields": {
     "summary": "Sign webhooks with tenant-region keys",
@@ -24022,7 +26698,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": null,
     "reporter": {
@@ -24030,7 +26707,7 @@
      "displayName": "Sofia Petrova",
      "active": true
     },
-    "created": "2026-12-16T11:24:00.000+0000",
+    "created": "2026-12-11T14:39:00.000+0000",
     "updated": "2027-02-04T11:05:00.000+0000",
     "resolutiondate": null,
     "duedate": null,
@@ -24039,8 +26716,8 @@
     ],
     "issuelinks": [
      {
-      "id": "20102",
-      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20102",
+      "id": "20112",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20112",
       "type": {
        "id": "10000",
        "name": "Blocks",
@@ -24049,9 +26726,9 @@
        "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
       },
       "outwardIssue": {
-       "id": "10119",
-       "key": "EVT-217",
-       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10119",
+       "id": "10129",
+       "key": "EVT-218",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10129",
        "fields": {
         "summary": "Route events by tenant region",
         "status": {
@@ -24066,17 +26743,19 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
       }
      },
      {
-      "id": "20103",
-      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20103",
+      "id": "20113",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20113",
       "type": {
        "id": "10000",
        "name": "Blocks",
@@ -24085,9 +26764,9 @@
        "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
       },
       "inwardIssue": {
-       "id": "10119",
-       "key": "EVT-217",
-       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10119",
+       "id": "10129",
+       "key": "EVT-218",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10129",
        "fields": {
         "summary": "Route events by tenant region",
         "status": {
@@ -24102,9 +26781,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -24132,32 +26813,32 @@
     "total": 3,
     "histories": [
      {
-      "id": "10118000",
+      "id": "10128000",
       "author": {
        "accountId": "712020:05628059-969b-8dcd",
        "displayName": "Nora Fitzgerald",
        "active": true
       },
-      "created": "2026-12-16T11:31:00.000+0000",
+      "created": "2026-12-15T11:18:00.000+0000",
       "items": [
        {
         "field": "Link",
         "fieldtype": "jira",
         "from": null,
         "fromString": null,
-        "to": "EVT-217",
-        "toString": "This issue blocks EVT-217"
+        "to": "EVT-218",
+        "toString": "This issue blocks EVT-218"
        }
       ]
      },
      {
-      "id": "10118001",
+      "id": "10128001",
       "author": {
        "accountId": "712020:c0398710-444e-c4c2",
        "displayName": "Sofia Petrova",
        "active": true
       },
-      "created": "2026-12-18T09:20:00.000+0000",
+      "created": "2026-12-16T09:20:00.000+0000",
       "items": [
        {
         "field": "labels",
@@ -24171,7 +26852,7 @@
       ]
      },
      {
-      "id": "10118002",
+      "id": "10128002",
       "author": {
        "accountId": "712020:05628059-969b-8dcd",
        "displayName": "Nora Fitzgerald",
@@ -24184,8 +26865,8 @@
         "fieldtype": "jira",
         "from": null,
         "fromString": null,
-        "to": "EVT-217",
-        "toString": "This issue is blocked by EVT-217"
+        "to": "EVT-218",
+        "toString": "This issue is blocked by EVT-218"
        }
       ]
      }
@@ -24194,9 +26875,9 @@
   },
   {
    "expand": "operations,changelog",
-   "id": "10119",
-   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10119",
-   "key": "EVT-217",
+   "id": "10129",
+   "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10129",
+   "key": "EVT-218",
    "fields": {
     "summary": "Route events by tenant region",
     "issuetype": {
@@ -24220,7 +26901,8 @@
      }
     },
     "priority": {
-     "name": "Medium"
+     "name": "Medium",
+     "id": "3"
     },
     "assignee": null,
     "reporter": {
@@ -24228,8 +26910,8 @@
      "displayName": "Nora Fitzgerald",
      "active": true
     },
-    "created": "2026-12-10T11:55:00.000+0000",
-    "updated": "2027-02-04T14:03:00.000+0000",
+    "created": "2026-12-15T10:54:00.000+0000",
+    "updated": "2027-02-04T13:16:00.000+0000",
     "resolutiondate": null,
     "duedate": null,
     "labels": [
@@ -24237,8 +26919,8 @@
     ],
     "issuelinks": [
      {
-      "id": "20102",
-      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20102",
+      "id": "20112",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20112",
       "type": {
        "id": "10000",
        "name": "Blocks",
@@ -24247,9 +26929,9 @@
        "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
       },
       "inwardIssue": {
-       "id": "10118",
+       "id": "10128",
        "key": "IAM-366",
-       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10118",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10128",
        "fields": {
         "summary": "Sign webhooks with tenant-region keys",
         "status": {
@@ -24264,17 +26946,19 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
       }
      },
      {
-      "id": "20103",
-      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20103",
+      "id": "20113",
+      "self": "https://radar-demo.atlassian.net/rest/api/3/issueLink/20113",
       "type": {
        "id": "10000",
        "name": "Blocks",
@@ -24283,9 +26967,9 @@
        "self": "https://radar-demo.atlassian.net/rest/api/3/issueLinkType/10000"
       },
       "outwardIssue": {
-       "id": "10118",
+       "id": "10128",
        "key": "IAM-366",
-       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10118",
+       "self": "https://radar-demo.atlassian.net/rest/api/3/issue/10128",
        "fields": {
         "summary": "Sign webhooks with tenant-region keys",
         "status": {
@@ -24300,9 +26984,11 @@
          }
         },
         "priority": {
-         "name": "Medium"
+         "name": "Medium",
+         "id": "3"
         },
         "issuetype": {
+         "id": "10001",
          "name": "Story"
         }
        }
@@ -24330,13 +27016,13 @@
     "total": 3,
     "histories": [
      {
-      "id": "10119000",
+      "id": "10129000",
       "author": {
        "accountId": "712020:05628059-969b-8dcd",
        "displayName": "Nora Fitzgerald",
        "active": true
       },
-      "created": "2026-12-16T11:31:00.000+0000",
+      "created": "2026-12-15T11:18:00.000+0000",
       "items": [
        {
         "field": "Link",
@@ -24349,7 +27035,7 @@
       ]
      },
      {
-      "id": "10119001",
+      "id": "10129001",
       "author": {
        "accountId": "712020:05628059-969b-8dcd",
        "displayName": "Nora Fitzgerald",
@@ -24368,13 +27054,13 @@
       ]
      },
      {
-      "id": "10119002",
+      "id": "10129002",
       "author": {
        "accountId": "712020:05628059-969b-8dcd",
        "displayName": "Nora Fitzgerald",
        "active": true
       },
-      "created": "2027-02-04T14:03:00.000+0000",
+      "created": "2027-02-04T13:16:00.000+0000",
       "items": [
        {
         "field": "labels",

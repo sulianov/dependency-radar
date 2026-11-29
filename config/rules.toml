@@ -1,0 +1,38 @@
+# Risk rule settings. Every number here is a policy choice, not a law:
+# change it to match how your org sizes and runs work.
+#
+# Time is counted in business days. "Quiet for N days" means N full business
+# days have passed since the last update (an update Friday afternoon, checked
+# Monday morning, is 0).
+
+[R1]  # blocker not moving (any open issue that blocks another)
+
+# To Do blocker whose start date has passed by this many business days.
+late_start_days = 1
+
+# Stories and Tasks with no estimate.
+stall_unestimated_days = 7
+
+# In Progress / In Review blocker with no update for this long is stalled.
+# A type listed here ignores points.
+[R1.stall_by_type]
+Bug = 3
+
+# Stories and Tasks: points -> business days without an update.
+# An estimate between bands uses the next band up; above the top band uses the top.
+[R1.stall_by_points]
+"0.5" = 3
+"1" = 4
+"2" = 7
+"3" = 10
+"5" = 15
+"8" = 20
+
+[R8]  # big blocker: raised the moment the link exists, not after it stalls
+
+# Any open blocker this size or bigger. Severity Medium.
+big_points = 5
+
+# A smaller blocker still counts when the work it blocks is urgent. Severity High.
+urgent_points = 3
+urgent_priorities = ["Highest", "High"]

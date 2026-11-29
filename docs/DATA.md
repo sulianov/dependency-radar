@@ -9,7 +9,8 @@ All data is synthetic. `generate.py` builds one fictional org from
 | --- | --- |
 | `data/issues_weekN.json` | Snapshot of every issue as of Monday 08:00 UTC of week N |
 | `data/expected_flags.json` | Ground truth for the eval: the planted problems and the keys they involve. Never sent to the model. |
-| `config/org.toml` | Domains, squads, leads, programs, target dates, and the calendar |
+| `config/org.toml` | Domains, squads, leads, programs, target dates, the calendar, and prerequisite Tasks/Bugs |
+| `config/rules.toml` | Rule thresholds (stall limits by type and points, late start, big blocker). Policy, so it's config. |
 
 Week 1 is Mon 2027-02-01, five weeks into the programs. Sprints are two weeks,
 shared cadence, Sprint 1 starts Mon 2027-01-04. Weeks 1-2 sit in Sprint 3,
@@ -32,6 +33,8 @@ radar. The only non-Jira key is `_radar` (source, week, `as_of`, seed).
 | Blocks graph | `fields.issuelinks[]` with `type.name == "Blocks"`. On the blocker the link has `outwardIssue`; on the blocked issue, `inwardIssue`. Every link appears on both sides with the same `id`. |
 | When a link was added | `changelog.histories[].items[]` with `field == "Link"`, `toString` "This issue blocks X" / "This issue is blocked by X". Jira's link object has no timestamp; the changelog does. |
 | Planned dates | `customfield_10015` (Start date), `duedate` |
+| Size and type | `customfield_10016` (story points: 0.5, 1, 2, 3, 5, 8; Bugs unestimated), `issuetype.name` (Story, Task, Bug), `priority.name` |
+| Re-estimates | changelog items `Story point estimate` |
 | Date changes (slips) | changelog items `duedate` and `Start date` |
 | Status and last status change | `fields.status.statusCategory.key` (`new`, `indeterminate`, `done`); changelog items `field == "status"` |
 | Last touched | `fields.updated` (any change, comment or commit activity) |
@@ -44,29 +47,40 @@ agreement). Those are config in a real adapter, not code.
 
 ## Conventions the rules rely on
 
+- A blocker is any issue that blocks another, whatever its status. Done blockers can't stall, conflict or be big.
 - "In progress" means status category `indeterminate` (In Progress and In Review).
+- Time is business days. "Quiet N days" = N full business days since `updated`
+  (updated Friday, checked Monday morning = 0). "Late start by N" = N full
+  business days from the Start date to the run.
 - An issue with no Start date and no sprint is backlog; date rules skip it.
 - Cross-domain = blocker's domain differs from the blocked issue's domain.
-- Done blockers can't conflict or stall.
-- The generator never leaves a story in one status more than five days, so
-  any long silence is real signal.
+- The generator touches every in-flight issue each business day, so any
+  silence is real signal.
 
 ## Planted problems
 
 | # | Rule | What happens | Keys (seed 42) | First week |
 | --- | --- | --- | --- | --- |
-| 1 | R1 stalled blocker | Data Platform's storage story goes In Progress Wed Feb 10, last touched Fri Feb 12, then nothing. 9 days quiet at week 4. | DATA-377 | 4 |
+| 1 | R1 stalled blocker | Data Platform's storage story (2 points, so stalled after 7 quiet days) goes In Progress Wed Feb 10 and nothing happens after that day. 7 business days quiet at week 4. | DATA-377 | 4 |
 | 2 | R2 date conflict | Core Services re-estimates its last rate-limiting story by +8 business days (Fri Feb 5). Public API keeps its Feb 15 start. | CORE-127 blocks API-316 | 2 |
-| 3 | R4 cycle | Two backlog stories; Events and Webhooks adds the reverse link on Feb 4. | IAM-366, EVT-217 | 2 |
+| 3 | R4 cycle | Two backlog stories; Events and Webhooks adds the reverse link on Feb 4. | IAM-366, EVT-218 | 2 |
 | 4 | R5 unowned interface | Infrastructure owes Reports regional export storage. Linked since planning, never acked. | INFRA-231 blocks RPT-387 | 1 |
 | 5 | R6 late dependency | Two days into Sprint 4, Public API adds a new Core Services story as a blocker. | CORE-129 blocks API-318 | 4 |
 | 6 | R3 negative slack | Scoring Engine re-estimates a v2 scoring story by +6 business days (Feb 10); every downstream squad replans honestly. No date conflicts, but P1 now ends Mar 23 against a Mar 18 target. | ENG-268 (root) ... ONB-300 (chain end) | 3 |
-| - | R7 hub (info) | DATA-377 blocks Ingestion, Scoring Engine, Partner Connectors and Reports in the active sprint. | DATA-377 | 1 |
+| 7 | R7 hub (info) | DATA-377 blocks Ingestion, Scoring Engine, Partner Connectors and Reports in the active sprint. | DATA-377 | 1 |
+| 8 | R8 big blocker, urgent | API-316 is High priority and waits on a 3-point Core story. Raised in week 1, a week before the date conflict (#2) shows up. | CORE-127 blocks API-316 | 1 |
+| 9 | R8 big blocker | The same re-estimate as #6 takes ENG-268 from 3 to 8 points. Raised the week it is resized. | ENG-268 blocks ENG-269 | 3 |
 
 Problems 1 and 7 are the same story on purpose: the squad everyone waits on
-is the one that went quiet. All six are live in week 4.
+is the one that went quiet. #8 and #9 show early warning: the big-blocker flag
+lands before (or with) the problem it predicts. All nine are live in week 4.
 
-Besides the planted problems, three standalone stories slip by two days
+Knock-on effects in week 4, not separately planted: six To Do blockers start
+late (R1 late start). API-316 is 5 business days late behind CORE-127;
+API-317 waits on API-316; ING-117, ENG-270, PRT-278 and RPT-385 wait on the
+stalled DATA-377. The report should group these under their root cause.
+
+Besides that, three standalone stories slip by two days
 (movement for the weekly diff, not risks), and work that waits on a late
 blocker starts late, so some downstream stories run past their due dates.
 

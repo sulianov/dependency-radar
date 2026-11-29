@@ -6,7 +6,7 @@ renders a snapshot per simulated week in the shape of a Jira Cloud
 /rest/api/3/search/jql response (issues with fields, issuelinks and
 changelog). Same seed, same bytes.
 
-Six problems are planted on purpose (see PLANTED below and
+Problems are planted on purpose (see World._plant and
 data/expected_flags.json). Everything else is kept clean so each flag the
 radar raises can be traced to a planted cause.
 
@@ -52,6 +52,8 @@ STATUSES = {
     "In Review": ("10001", "indeterminate", 4, "In Progress", "yellow"),
     "Done": ("10002", "done", 3, "Done", "green"),
 }
+ISSUE_TYPES = {"Story": "10001", "Task": "10002", "Bug": "10003"}
+PRIORITY_IDS = {"Highest": "1", "High": "2", "Medium": "3", "Low": "4"}
 BLOCKS = {"id": "10000", "name": "Blocks", "inward": "is blocked by", "outward": "blocks"}
 
 STEPS = {
@@ -89,6 +91,15 @@ def next_bday(d: date) -> date:
     d += DAY
     while not is_bday(d):
         d += DAY
+    return d
+
+
+def sub_bdays(d: date, n: int) -> date:
+    """Move n business days back from business day d (n >= 0)."""
+    while n > 0:
+        d -= DAY
+        if is_bday(d):
+            n -= 1
     return d
 
 
@@ -147,9 +158,12 @@ class Issue:
     actual_start: date | None = None
     actual_done: date | None = None
     stall: tuple[datetime, datetime] | None = None  # no activity between these
+    itype: str = "Story"
+    priority: str = "Medium"
 
     def value_at(self, name: str, t: datetime | None = None):
-        v = {"start": self.start, "duedate": self.due, "labels": list(self.labels)}[name]
+        v = {"start": self.start, "duedate": self.due, "labels": list(self.labels),
+             "points": self.points}[name]
         for c in self.changes:
             if c.field == name and (t is None or c.ts <= t):
                 v = c.new
@@ -220,20 +234,20 @@ class World:
         return at(self.rng.choice(days), self.rng.randint(9, 16), self.rng.randint(0, 59))
 
     def new_issue(self, squad_id, program_id, summary, created, start, due, wp=None,
-                  assignee=True) -> Issue:
+                  assignee=True, itype="Story") -> Issue:
         sq = self.squads[squad_id]
         key = f"{sq['key']}-{self._key_next[sq['key']]}"
         self._key_next[sq["key"]] += 1
         self._ids += 1
         span = bday_span(start, due) if start and due else None
         points = None
-        if span:
-            points = self.rng.choice({1: [1], 2: [1, 2], 3: [2, 3], 4: [3, 5], 5: [5]}.get(span, [5, 8]))
+        if span and itype != "Bug":  # bugs go unestimated
+            points = self.rng.choice({1: [0.5, 1], 2: [1, 2], 3: [2, 3], 4: [3, 5], 5: [3, 5]}.get(span, [5, 8]))
         iss = Issue(
             key=key, id=str(self._ids), squad=sq, program=self.programs[program_id],
             summary=summary, created=created, reporter=self.leads[squad_id],
             assignee=self.rng.choice(self.people[squad_id][1:]) if assignee else None,
-            points=points, start=start, due=due, wp=wp,
+            points=points, start=start, due=due, wp=wp, itype=itype,
         )
         self.issues.append(iss)
         return iss
@@ -273,7 +287,9 @@ class World:
     def build(self):
         for prog in self.cfg["programs"]:
             self._build_program(prog)
+        self._prereqs()
         self._plant()
+        self._size_and_priority()
         self._acknowledge()
         self._schedule_actuals()
         self._transitions()
@@ -293,8 +309,9 @@ class World:
             for k, step in enumerate(STEPS[n]):
                 due = add_bdays(s, days[k] - 1)
                 summary = wp["theme"] if step is None else f"{wp['theme']}: {step}"
+                itype = "Task" if step and "roll out" in step else "Story"
                 stories.append(self.new_issue(wp["squad"], prog["id"], summary,
-                                              self.planning_ts(), s, due, wp=wp["id"]))
+                                              self.planning_ts(), s, due, wp=wp["id"], itype=itype))
                 s = next_bday(due)
             for a, b in zip(stories, stories[1:]):
                 self.link(a, b)
@@ -302,6 +319,35 @@ class World:
                 self.link(self.by_wp[a][-1], stories[0])
             self.by_wp[wp["id"]] = stories
             last_due[wp["id"]] = stories[-1].due
+
+    def _prereqs(self):
+        """Small Tasks and known Bugs a squad clears just before a work package starts."""
+        for pr in self.cfg.get("scenario", {}).get("prereqs", []):
+            first = self.by_wp[pr["before"]][0]
+            due = sub_bdays(first.start, 1)
+            start = sub_bdays(due, pr["days"] - 1)
+            assert start >= self.start, pr
+            iss = self.new_issue(first.squad["id"], first.program["id"], pr["title"], self.planning_ts(),
+                                 start, due, itype=pr["type"])
+            iss.points = pr.get("points")
+            if pr["type"] == "Bug":
+                iss.priority = "High"
+            self.link(iss, first)
+
+    def _size_and_priority(self):
+        """Keep sizes and priorities from tripping R8 anywhere it isn't planted."""
+        planted = {k for f in self.expected if f["rule"] == "R8" for k in f["issue_keys"]}
+        blockers = {l.blocker.key for l in self.links}
+        for iss in self.issues:
+            if iss.key in blockers and iss.key not in planted and (iss.points or 0) >= 5:
+                iss.points = 3
+        for wp_id in ("p2-l1", "p3-l4", "p1-l2"):  # some urgent standalone work
+            self.by_wp[wp_id][0].priority = "High"
+        for l in self.links:  # other blockers of urgent work stay small
+            if l.blocked.priority in ("High", "Highest") and l.blocker.key not in planted:
+                if (l.blocker.points or 0) >= 3:
+                    l.blocker.points = 2
+                assert all(c.field != "points" for c in l.blocker.changes), l.blocker.key
 
     def _expect(self, problem, rule, title, keys, first_week, **extra):
         self.expected.append({"problem": problem, "rule": rule, "title": title,
@@ -320,14 +366,14 @@ class World:
         self._expect(4, "R5", "Cross-domain interface with no owner acknowledgement",
                      [infra, rpt], 1, program="P3")
 
-        # 7 (info, not one of the six). Data Platform's storage story blocks
-        #    four squads in four domains: a hub.
+        # 7. Info: Data Platform's storage story blocks four squads in four
+        #    domains, a hub.
         hub = self.by_wp["p3-data"][-1]
         downstream = [self.by_wp[w][0] for w in ("p3-ing", "p3-eng", "p3-prt", "p3-rpt")]
         assert {i.squad["id"] for i in downstream} == {"col-ingest", "sco-engine", "int-partners",
                                                        "exp-reports"}
-        self._expect(None, "R7", "Hub squad blocks 4+ others this sprint", [hub], 1,
-                     program="P3", squad="plt-data", required=False)
+        self._expect(7, "R7", "Hub squad blocks 4+ others this sprint", [hub], 1,
+                     program="P3", squad="plt-data")
 
         # 2. Date conflict: Core Services re-estimates the last rate-limiting
         #    story (+8 business days) on Fri of week 1; Public API keeps its
@@ -338,6 +384,13 @@ class World:
         self.change(core, at(date(2027, 2, 5), 15, 10), lead["plt-core"], "duedate", add_bdays(core.due, 8))
         self._expect(2, "R2", "Date conflict: blocker due after blocked work starts",
                      [core, api1], 2, program="P2")
+
+        # 8. Big blocker under urgent work: the first Partner API endpoint is
+        #    High priority and waits on a 3-point Core story. Visible from the
+        #    day the link exists, a week before the date conflict shows up.
+        core.points, api1.priority = 3, "High"
+        self._expect(8, "R8", "Big blocker: 3+ points under urgent work", [core, api1], 1,
+                     program="P2", severity="High")
 
         # 3. Circular dependency between two squads. Two backlog stories; the
         #    reverse link is added in week 2.
@@ -355,8 +408,10 @@ class World:
         #    conflicts, but the program now ends after its target.
         eng3 = self.by_wp["p1-eng"][2]
         assert eng3.start == date(2027, 2, 15), eng3.start
+        eng3.points = 3
         self.change(eng3, at(date(2027, 2, 10), 14, 20), lead["sco-engine"], "duedate",
                     add_bdays(eng3.due, 6))
+        self.change(eng3, at(date(2027, 2, 10), 14, 21), lead["sco-engine"], "points", 8)
         down, seen, frontier = [], {eng3.key}, [eng3]
         while frontier:
             cur = frontier.pop(0)
@@ -370,13 +425,19 @@ class World:
         end = self.by_wp["p1-onb"][-1]
         self._expect(6, "R3", "Long chain with negative slack to program target", [eng3, end], 3,
                      program="P1", root_cause=eng3.key, chain_end=end.key)
+        #    The same re-estimate takes it from 3 to 8 points: a big blocker
+        #    the moment it is resized.
+        self._expect(9, "R8", "Big blocker: 5+ points", [eng3, self.by_wp["p1-eng"][3]], 3,
+                     program="P1", severity="Medium")
 
-        # 1. Stalled blocker: the hub story goes In Progress on Wed of week 2,
-        #    last touched Fri, then nothing until the Wed after week 4.
+        # 1. Stalled blocker: the hub story (2 points, stall after 7 business
+        #    days) goes In Progress on Wed Feb 10 and nothing happens after
+        #    that day until the Wed after week 4.
         assert hub.start == date(2027, 2, 10), hub.start
-        hub.stall = (at(date(2027, 2, 12), 17, 40), at(date(2027, 2, 24), 9, 0))
-        self._expect(1, "R1", "Blocker stalled 9 days In Progress with no update", [hub], 4,
-                     program="P3", stalled_days_at_first_week=9)
+        hub.points = 2
+        hub.stall = (at(date(2027, 2, 10), 15, 50), at(date(2027, 2, 24), 9, 0))
+        self._expect(1, "R1", "Blocker stalled In Progress with no update", [hub], 4,
+                     program="P3", quiet_business_days_at_first_week=7)
 
         # 5. Dependency added mid-sprint: two days into Sprint 4, Core Services
         #    picks up per-partner quota overrides that Public API story 3 now
@@ -519,7 +580,8 @@ class World:
     def _brief(self, iss: Issue, t: datetime) -> dict:
         return {"id": iss.id, "key": iss.key, "self": f"{self.base_url}/rest/api/3/issue/{iss.id}",
                 "fields": {"summary": iss.summary, "status": self._status_json(iss.status_at(t)[0]),
-                           "priority": {"name": "Medium"}, "issuetype": {"name": "Story"}}}
+                           "priority": {"name": iss.priority, "id": PRIORITY_IDS[iss.priority]},
+                           "issuetype": {"id": ISSUE_TYPES[iss.itype], "name": iss.itype}}}
 
     def render_issue(self, iss: Issue, t: datetime) -> dict:
         status, _ = iss.status_at(t)
@@ -555,6 +617,9 @@ class World:
             elif c.field == "start":
                 it = {"field": "Start date", "fieldtype": "custom", "fieldId": F_START,
                       "from": str(c.old), "fromString": str(c.old), "to": str(c.new), "toString": str(c.new)}
+            elif c.field == "points":
+                it = {"field": "Story point estimate", "fieldtype": "custom", "fieldId": F_POINTS,
+                      "from": str(c.old), "fromString": str(c.old), "to": str(c.new), "toString": str(c.new)}
             else:  # labels
                 it = {"field": "labels", "fieldtype": "jira", "fieldId": "labels", "from": None,
                       "fromString": " ".join(c.old), "to": None, "toString": " ".join(c.new)}
@@ -577,10 +642,10 @@ class World:
                         and c.ts <= t), None)
         fields = {
             "summary": iss.summary,
-            "issuetype": {"id": "10001", "name": "Story", "subtask": False},
+            "issuetype": {"id": ISSUE_TYPES[iss.itype], "name": iss.itype, "subtask": False},
             "project": {"key": iss.squad["key"], "name": iss.squad["name"]},
             "status": self._status_json(status),
-            "priority": {"name": "Medium"},
+            "priority": {"name": iss.priority, "id": PRIORITY_IDS[iss.priority]},
             "assignee": iss.assignee.json() if iss.assignee else None,
             "reporter": iss.reporter.json(),
             "created": jira_ts(iss.created),
@@ -591,7 +656,7 @@ class World:
             "issuelinks": links,
             F_START: str(start) if start else None,
             F_SPRINT: self.sprints_at(iss, t),
-            F_POINTS: iss.points,
+            F_POINTS: iss.value_at("points", t),
             F_SQUAD: {"value": iss.squad["name"], "id": iss.squad["id"]},
             F_DOMAIN: {"value": iss.squad["domain"]},
             F_PROGRAM: {"value": iss.program["name"], "id": iss.program["id"]},

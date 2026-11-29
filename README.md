@@ -5,7 +5,7 @@ Jira links in, then a dependency map, risk flags with reasons, and a weekly
 status the VP reads without asking.
 
 > Work in progress. Step 1 of 6 is in: the fictional org and a seeded
-> generator that writes Jira-shaped data with six planted problems.
+> generator that writes Jira-shaped data with nine planted problems.
 
 All data is synthetic. The org (5 domains, 16 squads, 3 cross-domain
 programs) is invented.
@@ -25,6 +25,7 @@ Requires Python 3.12+.
 
 ```
 config/org.toml     the org, programs, target dates, calendar
+config/rules.toml   rule thresholds (stall limits by type and points, big blockers)
 generate.py         seeded generator: event timeline -> weekly Jira snapshots
 data/               generated snapshots (committed so the site can build from them)
 docs/DATA.md        data contract: which Jira fields the radar reads, and the planted problems

@@ -199,3 +199,21 @@ wps = [
   { id = "p3-l3",     squad = "col-signals",  theme = "Region tag on signal records", stories = 1, days = 3, offset = 14 },
   { id = "p3-l4",     squad = "exp-reports",  theme = "Residency footnote in reports", stories = 1, days = 3, offset = 12 },
 ]
+
+# ---------------------------------------------------------------- prerequisites
+# Small Tasks and known Bugs a squad clears right before one of its work
+# packages starts. Each blocks the first story of `before`; created in
+# planning, dated to finish the business day before. Bugs are unestimated.
+[scenario]
+prereqs = [
+  { before = "p1-mod", type = "Task", title = "Model v2 input contract sign-off", days = 1, points = 0.5 },
+  { before = "p1-rul", type = "Bug",  title = "Factor weight rounding on legacy tenants", days = 2 },
+  { before = "p1-eng", type = "Bug",  title = "v1 engine drops null factor weights", days = 2 },
+  { before = "p1-web", type = "Task", title = "Score v2 copy sign-off", days = 1, points = 1 },
+  { before = "p2-evt", type = "Bug",  title = "Webhook retries ignore 429 responses", days = 2 },
+  { before = "p2-prt", type = "Task", title = "Sandbox tenant naming sign-off", days = 1, points = 0.5 },
+  { before = "p3-data", type = "Task", title = "Residency storage design review", days = 1, points = 1 },
+  { before = "p3-web", type = "Task", title = "Residency settings copy sign-off", days = 1, points = 0.5 },
+  { before = "p3-ing", type = "Bug",  title = "Ingest router mislabels EU tenants", days = 1 },
+  { before = "p3-eng", type = "Task", title = "Regional worker capacity plan", days = 2, points = 1 },
+]

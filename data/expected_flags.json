@@ -14,7 +14,7 @@
    "program": "P3"
   },
   {
-   "problem": null,
+   "problem": 7,
    "rule": "R7",
    "title": "Hub squad blocks 4+ others this sprint",
    "issue_keys": [
@@ -22,8 +22,7 @@
    ],
    "first_week": 1,
    "program": "P3",
-   "squad": "plt-data",
-   "required": false
+   "squad": "plt-data"
   },
   {
    "problem": 2,
@@ -37,12 +36,24 @@
    "program": "P2"
   },
   {
+   "problem": 8,
+   "rule": "R8",
+   "title": "Big blocker: 3+ points under urgent work",
+   "issue_keys": [
+    "CORE-127",
+    "API-316"
+   ],
+   "first_week": 1,
+   "program": "P2",
+   "severity": "High"
+  },
+  {
    "problem": 3,
    "rule": "R4",
    "title": "Circular dependency between two squads",
    "issue_keys": [
     "IAM-366",
-    "EVT-217"
+    "EVT-218"
    ],
    "first_week": 2,
    "program": "P3"
@@ -61,15 +72,27 @@
    "chain_end": "ONB-300"
   },
   {
+   "problem": 9,
+   "rule": "R8",
+   "title": "Big blocker: 5+ points",
+   "issue_keys": [
+    "ENG-268",
+    "ENG-269"
+   ],
+   "first_week": 3,
+   "program": "P1",
+   "severity": "Medium"
+  },
+  {
    "problem": 1,
    "rule": "R1",
-   "title": "Blocker stalled 9 days In Progress with no update",
+   "title": "Blocker stalled In Progress with no update",
    "issue_keys": [
     "DATA-377"
    ],
    "first_week": 4,
    "program": "P3",
-   "stalled_days_at_first_week": 9
+   "quiet_business_days_at_first_week": 7
   },
   {
    "problem": 5,
