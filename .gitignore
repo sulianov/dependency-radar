@@ -8,6 +8,7 @@ dist/
 .env
 .DS_Store
 out/
+site/
 
 # Private planning notes: names the target employer and past employer. Keep local.
 BUILD_PLAN.md

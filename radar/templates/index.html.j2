@@ -1,0 +1,277 @@
+{#- Dependency Radar report. Built by radar/site.py; every value comes from the rules,
+    the forecast, the diff, the validated digest or the eval. -#}
+{% macro sev(s) -%}
+<span class="sev sev-{{ s|lower }}"><span class="sev-icon" aria-hidden="true">{{ {"High": "▲", "Medium": "◆", "Info": "●"}[s] }}</span>{{ s }}</span>
+{%- endmacro %}
+{% macro rag(s) -%}
+<span class="rag rag-{{ s|lower }}"><span class="rag-dot" aria-hidden="true"></span>{{ s }}</span>
+{%- endmacro %}
+{% macro warn(n, need) -%}
+{% if n is none %}<span class="muted">n/a</span>{% else %}
+<span class="warn {{ 'warn-late' if n < 0 else '' }}">{{ n|signed }}</span>
+{% if need %}<span class="muted small">need {{ need|d }}</span>{% endif %}
+{% endif %}
+{%- endmacro %}
+{% macro raised(r) -%}
+{% if r %}wk {{ r.week }}, <span class="{{ 'warn-late' if r.warning_days is not none and r.warning_days < 0 else '' }}">{{ r.warning_days|signed }}</span>{% else %}<span class="muted">n/a</span>{% endif %}
+{%- endmacro %}
+{% macro risk_rows(rows) %}
+{% for r in rows %}
+<tr class="risk sev-row-{{ r.severity|lower }}" id="flag-{{ loop.index }}-{{ r.root }}">
+  <td>{{ sev(r.severity) }}</td>
+  <td><span class="rule">{{ r.rule }}</span> {{ r.title }}{% if r.also_big %} <a class="tag tag-big" href="#big-blockers" title="This root is also a big blocker">big blocker</a>{% endif %}</td>
+  <td class="reason">{{ r.reason|linkkeys }}</td>
+  <td class="num">{{ warn(r.warning_days, r.need_date) }}</td>
+  <td class="small">{{ raised(r.raised) }}</td>
+  <td class="small">{{ r.decider or "" }}</td>
+</tr>
+{% for k in r.knock_ons %}
+<tr class="knock-on">
+  <td></td>
+  <td colspan="2" class="reason"><span class="knock-arrow" aria-hidden="true">↳</span> <span class="tag">knock-on</span> {{ k.reason|linkkeys }}</td>
+  <td class="num">{{ warn(k.warning_days, k.need_date) }}</td>
+  <td class="small">{{ raised(k.raised) }}</td>
+  <td></td>
+</tr>
+{% endfor %}
+{% endfor %}
+{% endmacro %}
+{% macro risk_head() %}
+<thead><tr>
+  <th>Severity</th><th>Rule</th><th>Reason</th>
+  <th class="num" title="Business days from this run to the date the blocked work needs to start (R3: to the program target). Negative = already past.">Warning days</th>
+  <th title="Week the flag first fired, and the warning days it gave then">Raised</th>
+  <th title="Lead of the root issue's squad (both leads for a cycle)">Decides</th>
+</tr></thead>
+{% endmacro %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dependency Radar · week {{ week }}</title>
+<meta name="description" content="Cross-squad dependency map, risk flags and weekly status from Jira links. Synthetic demo by {{ author }}.">
+<meta name="author" content="{{ author }}">
+<link rel="stylesheet" href="assets/site.css?v={{ asset_v }}">
+</head>
+<body>
+<header class="top">
+  <div class="title">
+    <h1>Dependency Radar</h1>
+    <p class="sub">Week {{ week }} · as of {{ as_of|d }} {{ as_of[:4] }} · synthetic org: {{ org_counts.domains }} domains, {{ org_counts.squads }} squads, {{ org_counts.issues }} issues, {{ org_counts.links }} “blocks” links</p>
+  </div>
+  <ul class="programs" aria-label="Programs">
+  {% for p in programs %}
+    <li class="prog">
+      <div class="prog-head">{{ rag(p.status) }} <strong>{{ p.id }}</strong> {{ p.name }}</div>
+      <div class="small">forecast {{ p.forecast_end|d }} · target {{ p.target|d }} · slack <span class="{{ 'warn-late' if p.slack is not none and p.slack < 0 else '' }}">{{ p.slack|signed }}</span> business days</div>
+    </li>
+  {% endfor %}
+  </ul>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Report sections">
+  <a role="tab" href="#map">Map</a>
+  <a role="tab" href="#risks">Risks <span class="count">{{ risks.counts.total }}</span></a>
+  <a role="tab" href="#status">Weekly status</a>
+  <a role="tab" href="#pmo">PMO export</a>
+  <a role="tab" href="#scale">Scale</a>
+  <a role="tab" href="#eval">Eval {% if eval.summary.passed %}<span class="count ok">pass</span>{% else %}<span class="count bad">fail</span>{% endif %}</a>
+</nav>
+
+<main>
+<!-- ============================================================ MAP -->
+<section id="map" class="panel" role="tabpanel">
+  <div class="map-bar">
+    <label>Program
+      <select id="f-program">
+        <option value="">All</option>
+        {% for p in programs %}<option value="{{ p.id }}">{{ p.id }} {{ p.name }}</option>{% endfor %}
+      </select>
+    </label>
+    <label><input type="checkbox" id="f-flagged"> Flagged only</label>
+    <label><input type="checkbox" id="f-done" checked> Hide done</label>
+    <button type="button" id="f-fit">Fit</button>
+    <span class="muted small">{{ map.nodes }} issues, {{ map.edges }} links, <strong class="edge-red">{{ map.flagged_edges }} flagged</strong>. {{ map.unlinked }} issues with no links are not drawn.</span>
+  </div>
+  <div class="map-wrap">
+    <div id="cy" aria-label="Dependency map: lanes are domains, arrows point from blocker to blocked work"></div>
+    <aside id="detail" class="detail" aria-live="polite">
+      <p class="muted">Click an issue to see its flags and links. Lanes are domains; columns run left to right by dependency depth, so blockers sit left of what they block.</p>
+      <ul class="legend" id="legend">
+        {% for d in map.domains %}<li><span class="swatch shape-{{ loop.index0 }}" style="--c: var(--domain-{{ loop.index0 }})"></span>{{ d }}</li>{% endfor %}
+        <li><span class="swatch-line red"></span>flagged link</li>
+        <li><span class="swatch-line"></span>link</li>
+        <li><span class="swatch ring"></span>flagged issue</li>
+        <li><span class="swatch ring double"></span>big blocker</li>
+        <li><span class="swatch faded"></span>done</li>
+      </ul>
+    </aside>
+  </div>
+  <noscript><p>The map needs JavaScript. The Risks tab lists every flag with its issue keys.</p></noscript>
+</section>
+
+<!-- ============================================================ RISKS -->
+<section id="risks" class="panel" role="tabpanel">
+  <p class="lede">{{ risks.counts.total }} flags this week: {{ risks.counts.high }} High, {{ risks.counts.medium }} Medium, {{ risks.counts.info }} Info, plus {{ risks.counts.knock_ons }} knock-ons nested under the issue that causes them. Sorted by severity, then warning days. Rules set every severity; nothing here is model output.</p>
+
+  <section id="big-blockers" class="big-box" aria-labelledby="big-h">
+    <h2 id="big-h"><span aria-hidden="true">■</span> Big blockers <span class="count">{{ risks.counts.big }}</span></h2>
+    <p class="small">Raised the moment the link exists, before anything stalls: an open blocker of {{ cfg.R8.big_points }}+ points, or {{ cfg.R8.urgent_points }}+ points under {{ cfg.R8.urgent_priorities|join("/") }}-priority work. Listed here and not repeated in the list below; rows below that share a root carry a <span class="tag tag-big">big blocker</span> tag.</p>
+    {% if risks.big %}
+    <table class="risk-table">{{ risk_head() }}<tbody>{{ risk_rows(risks.big) }}</tbody></table>
+    {% else %}<p class="muted">No big blockers this week.</p>{% endif %}
+  </section>
+
+  <h2>All other flags</h2>
+  <table class="risk-table">{{ risk_head() }}<tbody>{{ risk_rows(risks.main) }}</tbody></table>
+  {% if risks.orphans %}
+  <h3>Knock-ons without a listed root</h3>
+  <ul>{% for k in risks.orphans %}<li>{{ k.reason|linkkeys }}</li>{% endfor %}</ul>
+  {% endif %}
+  <p class="small muted">Rule definitions and thresholds: docs/RULES.md and config/rules.toml in the repo.</p>
+</section>
+
+<!-- ============================================================ STATUS -->
+<section id="status" class="panel" role="tabpanel">
+  <div class="two-col">
+    <article class="digest">
+      <p class="source source-{{ source_note.kind }}"><strong>{{ {"model": "Model", "template": "Template", "fallback": "Template fallback"}[source_note.kind] }}.</strong> {{ source_note.text }} {{ status.words }} words in the digest (limit 150). Invented issue keys: {{ status.invented_keys|length }}.</p>
+      {{ digest_html|safe }}
+      {% if status.attempts %}
+      <details class="attempts"><summary>Model attempts ({{ status.attempts|length }})</summary>
+        <ol>{% for a in status.attempts %}<li>{% if a.errors %}Rejected: <ul>{% for e in a.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% else %}Passed the validator.{% endif %}</li>{% endfor %}</ol>
+      </details>
+      {% endif %}
+      <p class="small"><a href="status_week{{ week }}.md" download>Download this status (markdown)</a></p>
+    </article>
+
+    <aside class="changes">
+      <h2>What changed since last week</h2>
+      {% if changes.first_run %}
+      <p class="muted">Week {{ week }} is the first snapshot: nothing to compare.</p>
+      {% else %}
+      {% set c = changes.counts %}
+      <p class="small muted">{{ changes.since|d }} → {{ changes.as_of|d }}</p>
+      <ul class="stats">
+        <li><strong>{{ c.done }}</strong> done</li><li><strong>{{ c.started }}</strong> started</li>
+        <li><strong>{{ c.slips }}</strong> due dates moved later</li><li><strong>{{ c.new_links }}</strong> new links</li>
+        <li><strong>{{ c.flags_new }}</strong> new flags</li><li><strong>{{ c.flags_cleared }}</strong> cleared</li>
+      </ul>
+      {% if changes.forecast %}
+      <h3>Forecast</h3>
+      <table class="compact"><thead><tr><th>Program</th><th>Forecast end</th><th class="num">Slack</th></tr></thead><tbody>
+      {% for f in changes.forecast %}
+        <tr><td>{{ f.id }} {{ f.name }}</td>
+            <td>{{ f.end_from|d }} → {{ f.end_to|d }}</td>
+            <td class="num">{{ f.slack_from|signed }} → <span class="{{ 'warn-late' if f.slack_to is not none and f.slack_to < 0 else '' }}">{{ f.slack_to|signed }}</span></td></tr>
+      {% endfor %}
+      </tbody></table>
+      {% endif %}
+      {% if changes.flags_new %}<h3>New flags</h3><ul>{% for f in changes.flags_new %}<li>{{ sev(f.severity) }} {{ f.title }}: {{ f.reason|linkkeys }}</li>{% endfor %}</ul>{% endif %}
+      {% if changes.flags_cleared %}<h3>Cleared</h3><ul>{% for f in changes.flags_cleared %}<li>{{ f.title }} on {{ f.root|linkkeys }}</li>{% endfor %}</ul>{% endif %}
+      {% if changes.new_links %}<h3>New links</h3><ul>{% for a, b in changes.new_links %}<li>{{ a|linkkeys }} blocks {{ b|linkkeys }}</li>{% endfor %}</ul>{% endif %}
+      {% if changes.removed_links %}<h3>Removed links</h3><ul>{% for a, b in changes.removed_links %}<li>{{ a|linkkeys }} no longer blocks {{ b|linkkeys }}</li>{% endfor %}</ul>{% endif %}
+      {% if changes.date_moves %}<h3>Date moves</h3><ul>{% for m in changes.date_moves %}<li>{{ m.key|linkkeys }} {{ "due" if m.field == "due" else "start" }} {{ m.from|d }} → {{ m.to|d }} ({{ m.business_days|signed }} business days)</li>{% endfor %}</ul>{% endif %}
+      {% if changes.reestimates %}<h3>Re-estimates</h3><ul>{% for m in changes.reestimates %}<li>{{ m.key|linkkeys }} {{ "%g"|format(m.from) }} → {{ "%g"|format(m.to) }} pts</li>{% endfor %}</ul>{% endif %}
+      {% if changes.completed %}<h3>Done</h3><p class="keys">{% for k in changes.completed %}{{ k|linkkeys }}{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
+      {% if changes.started %}<h3>Started</h3><p class="keys">{% for k in changes.started %}{{ k|linkkeys }}{{ ", " if not loop.last }}{% endfor %}</p>{% endif %}
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ PMO -->
+<section id="pmo" class="panel" role="tabpanel">
+  <p class="lede">One row per program for the PMO. Same numbers as the rest of this page; status is set by rules (Red: any High flag or forecast past target; Amber: any Medium flag or slack of {{ cfg.status.amber_slack_days }} business days or less).</p>
+  <p class="downloads"><a class="button" href="pmo_rollup.csv" download>pmo_rollup.csv</a> <a class="button" href="pmo_rollup.json" download>pmo_rollup.json</a> <span class="small muted">The JSON also lists each program's flags with reasons and keys.</span></p>
+  <div class="scroll-x">
+  <table class="compact pmo">
+    <thead><tr>
+      <th>Program</th><th>Status</th><th>Target</th><th>Forecast</th><th class="num">Slack</th>
+      <th>Critical path</th><th class="num">Issues done / total</th><th class="num">Points done / total</th>
+      <th class="num">Open blockers</th><th class="num">High</th><th class="num">Medium</th><th class="num">Info</th>
+      <th class="num">Big blockers</th><th class="num">Knock-ons</th><th>Top risk</th><th>Decides</th>
+    </tr></thead>
+    <tbody>
+    {% for r in rollup %}
+      <tr>
+        <td><strong>{{ r.program }}</strong> {{ r.name }}</td><td>{{ rag(r.status) }}</td>
+        <td>{{ r.target|d }}</td><td>{{ r.forecast_end|d }}</td>
+        <td class="num {{ 'warn-late' if r.slack_business_days is not none and r.slack_business_days < 0 else '' }}">{{ r.slack_business_days|signed }}</td>
+        <td class="small keys">{{ r.critical_path|replace(" > ", " → ")|linkkeys }}</td>
+        <td class="num">{{ r.issues_done }} / {{ r.issues_total }}</td>
+        <td class="num">{{ "%g"|format(r.points_done) }} / {{ "%g"|format(r.points_total) }}</td>
+        <td class="num">{{ r.open_blockers }}</td><td class="num">{{ r.flags_high }}</td>
+        <td class="num">{{ r.flags_medium }}</td><td class="num">{{ r.flags_info }}</td>
+        <td class="num">{{ r.big_blockers }}</td><td class="num">{{ r.knock_ons }}</td>
+        <td>{% if r.top_risk %}{{ r.top_risk|linkkeys }} <span class="small">{{ r.top_risk_title }}</span>{% else %}<span class="muted">none</span>{% endif %}</td>
+        <td class="small">{{ r.top_risk_decider or "" }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ============================================================ SCALE -->
+<section id="scale" class="panel" role="tabpanel">
+  <div class="placeholder">
+    <h2>Scale <span class="tag">synthetic simulation</span></h2>
+    <p>Coming in step 5: the same rules run on simulated orgs of 6, 12 and 18 squads, charting alerts and warning days against squad count, next to an estimate of the manual chase touches a TPM would need for the same coverage.</p>
+    <p class="muted small">Nothing on this tab is measured from a real org. It will be labelled as a simulation when it ships.</p>
+  </div>
+</section>
+
+<!-- ============================================================ EVAL -->
+<section id="eval" class="panel" role="tabpanel">
+  {% set s = eval.summary %}
+  <p class="lede">The mini eval regenerates {{ s.scenarios }} fixed scenarios (seed × week) and checks three things: (a) the rules catch every planted problem live that week and nothing else, (b) the digest mentions every High risk, (c) the digest ships zero invented issue keys.
+  {% if eval.model %}Digests were drafted by Claude ({{ eval.model }}) and checked by the validator.{% else %}No model was called for this run: every digest came from the template, so this checks the rules and the template, not Claude.{% endif %}</p>
+  <ul class="tiles">
+    <li class="{{ 'ok' if s.passed else 'bad' }}"><span class="tile-n">{{ "Pass" if s.passed else "Fail" }}</span><span class="tile-l">overall</span></li>
+    <li><span class="tile-n">{{ s.a_rules_recall }}</span><span class="tile-l">(a) planted problems caught</span></li>
+    <li><span class="tile-n">{{ s.a_unexpected_flags }}</span><span class="tile-l">(a) unexpected flags</span></li>
+    <li><span class="tile-n">{{ s.b_high_risks_mentioned }}</span><span class="tile-l">(b) High risks in the digest</span></li>
+    <li><span class="tile-n">{{ s.c_invented_keys_shipped }}</span><span class="tile-l">(c) invented keys shipped</span></li>
+    <li><span class="tile-n">{{ s.digests_by_model }} / {{ s.digests_by_template }}</span><span class="tile-l">digests by model / template</span></li>
+    <li><span class="tile-n">{{ s.model_drafts_rejected }}</span><span class="tile-l">model drafts the validator rejected</span></li>
+    <li><span class="tile-n">{{ s.max_words }}</span><span class="tile-l">longest digest, words (limit 150)</span></li>
+  </ul>
+  <div class="scroll-x">
+  <table class="compact">
+    <thead><tr><th class="num">Seed</th><th class="num">Week</th><th class="num">Caught</th><th>Missed</th><th>Unexpected</th><th class="num">High mentioned</th><th class="num">Invented keys</th><th>Source</th><th class="num">Words</th><th class="num">Rejected drafts</th></tr></thead>
+    <tbody>
+    {% for r in eval.rows %}
+      <tr class="{{ 'row-bad' if r.missed or r.unexpected or r.high_unmentioned or r.invented_keys else '' }}">
+        <td class="num">{{ r.seed }}</td><td class="num">{{ r.week }}</td>
+        <td class="num">{{ r.caught }}/{{ r.planted_live }}</td>
+        <td class="small">{{ r.missed|join(", ") or "none" }}</td><td class="small">{{ r.unexpected|join(", ") or "none" }}</td>
+        <td class="num">{{ r.high_risks - r.high_unmentioned|length }}/{{ r.high_risks }}</td>
+        <td class="num">{{ r.invented_keys|length }}</td><td>{{ r.source }}</td>
+        <td class="num">{{ r.words }}</td><td class="num">{{ r.drafts_rejected }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% set caught = eval.rows|map(attribute="validator_caught")|sum(start=[]) %}
+  <h2>What the validator caught</h2>
+  {% if caught %}
+  <ul class="small">{% for e in caught %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% else %}
+  <p class="muted">Nothing to show: {% if eval.model %}every model draft passed on the first attempt.{% else %}no model drafts in this run. Run <code>python -m radar.eval</code> with ANTHROPIC_API_KEY set to test Claude.{% endif %}</p>
+  {% endif %}
+  <p class="small"><a href="eval.json" download>Download eval.json</a></p>
+</section>
+</main>
+
+<footer>
+  <p>All data is synthetic: the org, squads, people and issues are invented. Rules decide risk, the model only narrates, and a validator rejects anything it can't trace to the input. Built by {{ author }}.</p>
+</footer>
+
+<script id="radar-data" type="application/json">{{ payload|safe }}</script>
+<script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+<script src="assets/site.js?v={{ asset_v }}"></script>
+</body>
+</html>

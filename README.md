@@ -4,10 +4,11 @@ One TPM keeps 16+ squads' cross-team work visible without chasing anyone:
 Jira links in, then a dependency map, risk flags with reasons, and a weekly
 status the VP reads without asking.
 
-> Work in progress, steps 1-3 of 6: a seeded generator that writes Jira-shaped
+> Work in progress, steps 1-4 of 6: a seeded generator that writes Jira-shaped
 > data with nine planted problems, the deterministic rule engine that catches
-> them, and the weekly status (Claude narrates, a validator checks, a template
-> takes over if either fails).
+> them, the weekly status (Claude narrates, a validator checks, a template
+> takes over if either fails), and a static report site with the dependency
+> map, risks, status, PMO export and eval results.
 
 All data is synthetic. The org (5 domains, 16 squads, 3 cross-domain
 programs) is invented.
@@ -21,6 +22,8 @@ python generate.py                      # data/issues_week1..4.json + expected_f
 python -m radar data/issues_week4.json  # flags, knock-ons, forecast per program
 python -m radar.status --week 4         # weekly digest -> out/ (template unless ANTHROPIC_API_KEY is set)
 python -m radar.eval                    # 10 scenarios: rules recall, High coverage, invented keys
+python -m radar.site --no-model         # static report -> site/index.html (drop --no-model to use Claude)
+python -m radar.export --week 4         # PMO rollup -> out/pmo_rollup.csv / .json
 pytest
 ```
 
@@ -39,11 +42,16 @@ radar/diff.py       what changed since last week
 radar/status.py     risk groups, deciders, Red/Amber/Green; Claude call; template fallback
 radar/validate.py   rejects any key, date, number or name not in the input, softened High risks, overlong digests
 radar/eval.py       mini eval over 10 fixed scenarios
+radar/export.py     PMO rollup, one row per program (CSV and JSON)
+radar/site.py       static report site: map, risks, weekly status, PMO export, scale (step 5), eval
+radar/templates/    Jinja2 page template
+radar/static/       site CSS and JS (map uses Cytoscape.js from a CDN)
 data/               generated snapshots (committed so the site can build from them)
 docs/DATA.md        data contract: which Jira fields the radar reads, and the planted problems
 docs/RULES.md       what each rule checks, the forecast model, knock-on grouping
 docs/STATUS.md      the AI part: what the model sees, what the validator rejects, the eval
-tests/              generator, rule unit tests, and the planted-scenario check
+docs/SITE.md        the report site: each tab and what it is built from
+tests/              generator, rule unit tests, planted scenario, status pipeline, site and export
 ```
 
 ## How it maps to a real Jira
