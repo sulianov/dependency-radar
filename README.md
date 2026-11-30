@@ -20,7 +20,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev,ai]"
 python generate.py                      # data/issues_week1..4.json + expected_flags.json
 python -m radar data/issues_week4.json  # flags, knock-ons, forecast per program
-python -m radar.status --week 4         # weekly digest -> out/ (template unless ANTHROPIC_API_KEY is set)
+python -m radar.status --week 4         # weekly digest -> out/ (Claude with ANTHROPIC_API_KEY or `ant auth login`, else template)
 python -m radar.eval                    # 10 scenarios: rules recall, High coverage, invented keys
 python -m radar.site --no-model         # static report -> site/index.html (drop --no-model to use Claude)
 python -m radar.export --week 4         # PMO rollup -> out/pmo_rollup.csv / .json

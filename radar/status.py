@@ -1,6 +1,6 @@
 """Weekly status: rules decide, the model narrates, a validator checks.
 
-  python -m radar.status --week 4              # Claude if ANTHROPIC_API_KEY is set, else template
+  python -m radar.status --week 4              # Claude if credentials are found (key or `ant auth login`), else template
   python -m radar.status --week 4 --no-model   # template only
 
 What the model sees is built here and nowhere else: risk groups already
@@ -33,14 +33,14 @@ You get JSON produced by a deterministic rule engine. The rules already decided 
 Rules for what you write:
 - Use only issue keys, dates, numbers, squad names and people that appear in the input. Never invent or estimate one.
 - Write one entry per item in top_risks, same ids, same order. "what": one sentence on what is wrong, citing at least one of that risk's issue keys. "ask": one concrete action that would remove the risk, imperative voice, citing keys where useful.
-- If also_high is not empty, "also" names every one of those ids in one short sentence. Otherwise "also" is null.
+- If also_high is not empty, "also" names every one of those ids in one short sentence. Otherwise "also" is null. The page already prints "Also high:" before it, so don't start with those words.
 - Don't soften. A High risk is not "minor", "slight", "manageable", "on track", "amber" or "green".
 - headline: at most 20 words, the one thing the VP must know this week.
 - The headline plus all risks and the also line must stay under 120 words together.
 - programs: one entry per program, same order, exactly 3 lines each, at most 25 words per line: (1) what drives the forecast (the critical path, the slack), (2) the biggest risk or "No open risks.", (3) what changed this week. The header above them already states status, forecast and target, so don't repeat it.
 - Plain words. No hedging, no filler, no exclamation marks.
 
-Call the write_status tool with the result."""
+Always reply by calling the write_status tool with the result, never in plain text."""
 
 
 # ---------------------------------------------------------------- input
@@ -226,50 +226,76 @@ def template(inp: dict) -> dict:
 
 
 # ---------------------------------------------------------------- model
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+EFFORT = "medium"  # narration from a fixed input; the rules already did the thinking
+
+
+def _obj(required: list[str], props: dict) -> dict:
+    # strict tool use needs every object closed and every property listed as required
+    return {"type": "object", "additionalProperties": False, "required": required, "properties": props}
+
+
 def tool_spec(inp: dict) -> dict:
+    """The write_status tool. Strict, so the arguments always match this schema."""
     return {
         "name": "write_status",
-        "description": "Return the weekly status text.",
-        "input_schema": {
-            "type": "object",
-            "required": ["headline", "risks", "also", "programs"],
-            "properties": {
-                "headline": {"type": "string"},
-                "risks": {"type": "array", "items": {
-                    "type": "object", "required": ["id", "what", "ask"],
-                    "properties": {"id": {"type": "string", "enum": [g["id"] for g in inp["top_risks"]] or [""]},
-                                   "what": {"type": "string"}, "ask": {"type": "string"}}}},
-                "also": {"type": ["string", "null"]},
-                "programs": {"type": "array", "items": {
-                    "type": "object", "required": ["id", "lines"],
-                    "properties": {"id": {"type": "string", "enum": [p["id"] for p in inp["programs"]]},
-                                   "lines": {"type": "array", "items": {"type": "string"}}}}},
-            },
-        },
+        "description": "Return the weekly status text. Always answer by calling this tool, never in plain text.",
+        "strict": True,
+        "input_schema": _obj(["headline", "risks", "also", "programs"], {
+            "headline": {"type": "string"},
+            "risks": {"type": "array", "items": _obj(["id", "what", "ask"], {
+                "id": {"type": "string", "enum": [g["id"] for g in inp["top_risks"]] or [""]},
+                "what": {"type": "string"}, "ask": {"type": "string"}})},
+            "also": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+            "programs": {"type": "array", "items": _obj(["id", "lines"], {
+                "id": {"type": "string", "enum": [p["id"] for p in inp["programs"]]},
+                "lines": {"type": "array", "items": {"type": "string"}}})},
+        }),
     }
 
 
 def client_from_env():
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        return None
+    """A client if the SDK finds credentials (ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an
+    `ant auth login` profile), else None and the template writes the status."""
     try:
         import anthropic
     except ImportError:
         return None
-    return anthropic.Anthropic()
+    client = anthropic.Anthropic()
+    if not any(getattr(client, a, None) for a in ("api_key", "auth_token", "credentials")):
+        return None
+    return client
 
 
 def model_drafts(client, model_name: str, inp: dict, org: dict, attempts: int = 2):
-    """Yield (draft, errors) per attempt; feeds validator errors back for the retry."""
+    """Yield (draft, errors, served_by) per attempt; feeds the errors back for the retry.
+
+    Current models refuse forced tool choice, so the call uses tool_choice auto and the
+    prompt asks for the tool; a reply without the tool call counts as a failed attempt.
+    A safety refusal goes to Anthropic's default fallback model server-side; the validator
+    checks whatever comes back the same way."""
     messages = [{"role": "user", "content": validate.dump(inp)}]
     tool = tool_spec(inp)
     for _ in range(attempts):
-        resp = client.messages.create(model=model_name, max_tokens=2000, system=SYSTEM, tools=[tool],
-                                      tool_choice={"type": "tool", "name": "write_status"}, messages=messages)
-        use = next(b for b in resp.content if getattr(b, "type", None) == "tool_use")
+        resp = client.beta.messages.create(
+            model=model_name, max_tokens=16000, system=SYSTEM, tools=[tool], tool_choice={"type": "auto"},
+            output_config={"effort": EFFORT}, betas=[FALLBACK_BETA], fallbacks="default", messages=messages)
+        served = getattr(resp, "model", model_name)
+        if resp.stop_reason == "refusal":
+            yield None, ["model refused the request"], served
+            return
+        use = next((b for b in resp.content if getattr(b, "type", None) == "tool_use"
+                    and getattr(b, "name", "write_status") == "write_status"), None)
+        if use is None:
+            errors = [f"no write_status call (stop_reason {resp.stop_reason})"]
+            yield None, errors, served
+            messages += [{"role": "assistant", "content": resp.content},
+                         {"role": "user", "content": "Call the write_status tool with the status. "
+                                                     "Don't answer in plain text."}]
+            continue
         draft = dict(use.input)
         errors = validate.validate(inp, draft, org)
-        yield draft, errors
+        yield draft, errors, served
         if not errors:
             return
         messages += [
@@ -287,10 +313,11 @@ def write_status(res: rules.Result, prev: rules.Result | None, org: dict, cfg: d
     log, draft, source = [], None, "template"
     if client is not None:
         try:
-            for n, (d, errors) in enumerate(model_drafts(client, model_name, inp, org, attempts), 1):
-                log.append({"attempt": n, "errors": errors, "invented_keys": validate.invented_keys(inp, d)})
+            for n, (d, errors, served) in enumerate(model_drafts(client, model_name, inp, org, attempts), 1):
+                log.append({"attempt": n, "errors": errors, "served_by": served,
+                            "invented_keys": validate.invented_keys(inp, d) if d else []})
                 if not errors:
-                    draft, source = d, "model"
+                    draft, source, model_name = d, "model", served
         except Exception as e:  # API down, bad key, malformed reply: the template still ships
             log.append({"attempt": len(log) + 1, "errors": [f"model call failed: {type(e).__name__}: {e}"],
                         "invented_keys": []})
@@ -336,7 +363,7 @@ def main(argv=None):
     print(f"[{st['source']}{' ' + st['model'] if st['model'] else ''}; {st['words']} words; "
           f"{len(st['attempts'])} model attempts]")
     if client is None and not args.no_model:
-        print("[no ANTHROPIC_API_KEY set: wrote the template version]")
+        print("[no Anthropic credentials (ANTHROPIC_API_KEY or `ant auth login`): wrote the template version]")
 
 
 if __name__ == "__main__":

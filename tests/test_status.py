@@ -34,18 +34,29 @@ def inp4(weeks):
 
 
 class FakeClient:
-    """Returns the scripted drafts in order; records every request."""
+    """Returns the scripted replies in order and records every request. A dict is a
+    write_status call with that draft; TEXT is a reply with no tool call; REFUSE is a refusal."""
+
+    TEXT, REFUSE = "text", "refuse"
 
     def __init__(self, *drafts, fail=None):
         self.drafts, self.fail, self.calls = list(drafts), fail, []
-        self.messages = SimpleNamespace(create=self._create)
+        self.beta = SimpleNamespace(messages=SimpleNamespace(create=self._create))
 
     def _create(self, **kw):
         self.calls.append(copy.deepcopy(kw))
         if self.fail:
             raise self.fail
         d = self.drafts.pop(0)
-        return SimpleNamespace(content=[SimpleNamespace(type="tool_use", id=f"tu{len(self.calls)}", input=d)])
+        model = kw["model"]
+        if d == self.REFUSE:
+            return SimpleNamespace(content=[], stop_reason="refusal", model=model)
+        if d == self.TEXT:
+            return SimpleNamespace(content=[SimpleNamespace(type="text", text="Here is the status...")],
+                                   stop_reason="end_turn", model=model)
+        return SimpleNamespace(content=[SimpleNamespace(type="tool_use", id=f"tu{len(self.calls)}",
+                                                        name="write_status", input=d)],
+                               stop_reason="tool_use", model=model)
 
 
 # ---------------------------------------------------------------- diff
@@ -145,7 +156,7 @@ def test_model_draft_accepted(weeks, inp4):
     draft["headline"] = "Three programs red; Scoring v2 is 3 business days past target."
     out = st.write_status(weeks[4], weeks[3], ORG, CFG, client=FakeClient(draft), model_name="fake")
     assert out["source"] == "model" and out["model"] == "fake"
-    assert out["attempts"] == [{"attempt": 1, "errors": [], "invented_keys": []}]
+    assert out["attempts"] == [{"attempt": 1, "errors": [], "served_by": "fake", "invented_keys": []}]
     assert "Three programs red" in out["markdown"]
 
 
@@ -184,10 +195,60 @@ def test_model_request_carries_only_the_input(weeks, inp4):
     st.write_status(weeks[4], weeks[3], ORG, CFG, client=client, model_name="fake")
     call = client.calls[0]
     assert json.loads(call["messages"][0]["content"]) == json.loads(validate.dump(inp4))
-    assert call["tool_choice"] == {"type": "tool", "name": "write_status"}
+    # current models reject forced tool choice: auto + a strict tool + the prompt asks for the call
+    assert call["tool_choice"] == {"type": "auto"}
+    tool = call["tools"][0]
+    assert tool["name"] == "write_status" and tool["strict"] is True
+    assert call["fallbacks"] == "default" and call["betas"] == [st.FALLBACK_BETA]
+    assert call["output_config"] == {"effort": st.EFFORT} and call["max_tokens"] >= 16000
+
+    def closed(schema):
+        if schema.get("type") == "object":
+            assert schema["additionalProperties"] is False and set(schema["required"]) == set(schema["properties"])
+            for v in schema["properties"].values():
+                closed(v)
+        for v in schema.get("anyOf", []):
+            closed(v)
+        if "items" in schema:
+            closed(schema["items"])
+    closed(tool["input_schema"])
+
+
+def test_reply_without_tool_call_is_retried(weeks, inp4):
+    client = FakeClient(FakeClient.TEXT, good(inp4))
+    out = st.write_status(weeks[4], weeks[3], ORG, CFG, client=client, model_name="fake")
+    assert out["source"] == "model" and len(out["attempts"]) == 2
+    assert "no write_status call" in out["attempts"][0]["errors"][0]
+    assert "write_status" in client.calls[1]["messages"][-1]["content"]
+
+
+def test_refusal_falls_back_to_template(weeks, inp4):
+    out = st.write_status(weeks[4], weeks[3], ORG, CFG, client=FakeClient(FakeClient.REFUSE), model_name="fake")
+    assert out["source"] == "template" and out["attempts"][0]["errors"] == ["model refused the request"]
+
+
+@pytest.mark.parametrize("attrs,expected", [
+    ({}, False), ({"api_key": "k"}, True), ({"auth_token": "t"}, True), ({"credentials": object()}, True)])
+def test_client_from_env_needs_resolved_credentials(monkeypatch, attrs, expected):
+    import anthropic
+
+    class Fake:
+        def __init__(self):
+            self.api_key = self.auth_token = self.credentials = None
+            for k, v in attrs.items():
+                setattr(self, k, v)
+    monkeypatch.setattr(anthropic, "Anthropic", Fake)
+    assert (st.client_from_env() is not None) == expected
 
 
 def test_eval_passes_on_template():
     from radar import eval as ev
     summary = ev.run()["summary"]
     assert summary["passed"] and summary["c_invented_keys_shipped"] == 0
+
+
+def test_also_line_prefix_not_doubled(inp4):
+    from radar import render
+    draft = {**st.template(inp4), "also": "Also High: EVT-218 and IAM-366 block each other."}
+    assert "Also high: EVT-218 and IAM-366" in render.digest(inp4, draft)
+    assert "Also high: Also" not in render.digest(inp4, draft)

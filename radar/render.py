@@ -2,6 +2,7 @@
 word limit is checked on exactly what the VP reads."""
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from . import calendar as cal
@@ -17,8 +18,9 @@ def digest(inp: dict, draft: dict) -> str:
     for n, r in enumerate(draft["risks"], 1):
         g = top[r["id"]]
         lines.append(f"{n}. **{g['severity']}: {r['what']}** Ask: {r['ask']} Decides: {g['decider']}.")
-    if draft.get("also"):
-        lines += ["", f"Also high: {draft['also']}"]
+    also = re.sub(r"^(\s*also high\s*:\s*)+", "", draft.get("also") or "", flags=re.I)
+    if also:
+        lines += ["", f"Also high: {also}"]
     return "\n".join(lines)
 
 

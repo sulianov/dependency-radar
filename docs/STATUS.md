@@ -1,10 +1,14 @@
 # Weekly status: rules decide, the model narrates, humans own the call
 
 ```bash
-python -m radar.status --week 4              # Claude if ANTHROPIC_API_KEY is set, else the template
+python -m radar.status --week 4              # Claude if credentials are found, else the template
 python -m radar.status --week 4 --no-model   # template only
 python -m radar.eval                         # 10 scenarios, three checks
 ```
+
+Credentials: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or an `ant auth login`
+profile, whichever the SDK finds first. With none, the template writes the
+status. Model: `claude-sonnet-5-5` (override with `RADAR_MODEL` or `--model`).
 
 Output goes to `out/status_weekN.md` and `.json` (the JSON keeps the model's
 input, its drafts' validator errors, and the final text).
@@ -29,8 +33,14 @@ keys, warning days, a few facts like due dates and quiet days), the week's
 diff, and program metadata. No ticket summaries or descriptions. A test
 checks that no issue summary appears in the request.
 
-The call uses forced tool use (`write_status`) so the reply is structured,
-not free text to parse.
+The reply comes back as a call to a strict `write_status` tool, so it is
+structured, not free text to parse. Current models reject forced tool choice,
+so the request uses `tool_choice: auto` and the prompt asks for the tool; a
+reply without the call counts as a failed attempt. Effort is `medium` (the
+model narrates a fixed input; the rules did the thinking). A safety refusal
+goes to Anthropic's default fallback model server-side (`fallbacks: "default"`),
+and the validator checks that draft the same way; the status records which
+model served it.
 
 ## What the validator rejects
 

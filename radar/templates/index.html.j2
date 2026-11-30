@@ -258,7 +258,7 @@
   {% set caught = eval.rows|map(attribute="validator_caught")|sum(start=[]) %}
   <h2>What the validator caught</h2>
   {% if caught %}
-  <ul class="small">{% for e in caught %}<li>{{ e }}</li>{% endfor %}</ul>
+  <ul class="small">{% for r in eval.rows %}{% for e in r.validator_caught %}<li>seed {{ r.seed }}, week {{ r.week }}: {{ e }}{% if r.source == "model" %} <span class="muted">(fixed on retry)</span>{% endif %}</li>{% endfor %}{% endfor %}</ul>
   {% else %}
   <p class="muted">Nothing to show: {% if eval.model %}every model draft passed on the first attempt.{% else %}no model drafts in this run. Run <code>python -m radar.eval</code> with ANTHROPIC_API_KEY set to test Claude.{% endif %}</p>
   {% endif %}

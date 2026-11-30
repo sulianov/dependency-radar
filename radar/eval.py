@@ -7,7 +7,7 @@
 It also counts what the validator caught in model drafts it rejected, which
 is the evidence for "the model narrates, it doesn't decide".
 
-  python -m radar.eval              # uses Claude if ANTHROPIC_API_KEY is set
+  python -m radar.eval              # uses Claude if credentials are found (key or `ant auth login`)
   python -m radar.eval --no-model   # template only
 """
 from __future__ import annotations

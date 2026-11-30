@@ -236,7 +236,7 @@ def source_note(status: dict) -> dict:
                 f"on attempt {len(tries)} of {max(len(tries), 2)}."}
     if not tries:
         return {"kind": "template", "text": "Written by the template: no model was called this run "
-                "(no ANTHROPIC_API_KEY, or --no-model)."}
+                "(no Anthropic credentials, or --no-model)."}
     failed = any(e.startswith("model call failed") for a in tries for e in a["errors"])
     why = "the API call failed" if failed else f"the validator rejected {len(tries)} model drafts"
     return {"kind": "fallback", "text": f"Written by the template because {why}."}
