@@ -29,8 +29,15 @@
       const target = document.getElementById(hash.slice(1));
       if (target) target.scrollIntoView();
     } else {
-      window.scrollTo(0, 0);
+      toTop();
     }
+  }
+
+  // A tab hash (#risks) opens at the top of the page. The browser's own jump
+  // to the panel's id can land after this code runs, so scroll again next tick.
+  function toTop() {
+    window.scrollTo(0, 0);
+    setTimeout(() => window.scrollTo(0, 0), 0);
   }
 
   window.addEventListener("hashchange", () => show(location.hash));
@@ -194,4 +201,7 @@
   }
 
   show(location.hash);
+  window.addEventListener("load", () => {
+    if (location.hash && location.hash === "#" + panelFor(location.hash).id) toTop();
+  });
 })();

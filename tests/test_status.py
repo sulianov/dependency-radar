@@ -252,3 +252,12 @@ def test_also_line_prefix_not_doubled(inp4):
     draft = {**st.template(inp4), "also": "Also High: EVT-218 and IAM-366 block each other."}
     assert "Also high: EVT-218 and IAM-366" in render.digest(inp4, draft)
     assert "Also high: Also" not in render.digest(inp4, draft)
+
+
+def test_slack_in_words():
+    from radar.render import slack_words
+    assert slack_words(-3) == "3 business days past target"
+    assert slack_words(-1) == "1 business day past target"
+    assert slack_words(0) == "on target, no buffer"
+    assert slack_words(5) == "5 business days to spare"
+    assert slack_words(None) == "no forecast"

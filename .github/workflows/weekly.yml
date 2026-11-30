@@ -1,0 +1,92 @@
+# Weekly radar run: test, build the report site, publish it to GitHub Pages.
+#
+# The data is a fixed four-week synthetic scenario (data/issues_week1..4.json),
+# so the Monday run advances one simulated week per real week and wraps
+# (week = ISO week number mod 4, plus 1). A push to main or a manual run builds
+# week 4 (the full story) unless you pick another week.
+#
+# Claude writes the digest and runs in the eval when the repository secret
+# ANTHROPIC_API_KEY is set; without it the template writes the digest and the
+# site says so. The key never leaves the secret store.
+#
+# One-time setup: Settings > Pages > Source: GitHub Actions.
+
+name: weekly radar
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"   # Mondays 08:00 UTC, same time as the snapshots
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "Simulated week to publish (1-4)"
+        required: false
+        default: "4"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -e ".[dev,ai]"
+
+      - name: Test
+        run: pytest -q
+
+      - name: Pick the simulated week
+        id: week
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_WEEK: ${{ github.event.inputs.week }}
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            week=$(( (10#$(date -u +%V) % 4) + 1 ))
+          else
+            week="${INPUT_WEEK:-4}"
+          fi
+          case "$week" in 1|2|3|4) ;; *) echo "week must be 1-4, got $week"; exit 1 ;; esac
+          echo "week=$week" >> "$GITHUB_OUTPUT"
+          echo "Publishing simulated week $week"
+
+      - name: Build the site
+        env:
+          KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+        run: |
+          if [ -n "$KEY" ]; then export ANTHROPIC_API_KEY="$KEY"; fi
+          if [ -z "$RADAR_MODEL" ]; then unset RADAR_MODEL; fi
+          python -m radar.site --week "${{ steps.week.outputs.week }}"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -37,7 +37,7 @@ Rules for what you write:
 - Don't soften. A High risk is not "minor", "slight", "manageable", "on track", "amber" or "green".
 - headline: at most 20 words, the one thing the VP must know this week.
 - The headline plus all risks and the also line must stay under 120 words together.
-- programs: one entry per program, same order, exactly 3 lines each, at most 25 words per line: (1) what drives the forecast (the critical path, the slack), (2) the biggest risk or "No open risks.", (3) what changed this week. The header above them already states status, forecast and target, so don't repeat it.
+- programs: one entry per program, same order, exactly 3 lines each, at most 25 words per line: (1) what drives the forecast (the critical path, and the slack in words: "N business days past target" or "N business days to spare", never a signed number), (2) the biggest risk or "No open risks.", (3) what changed this week. The header above them already states status, forecast and target, so don't repeat it.
 - Plain words. No hedging, no filler, no exclamation marks.
 
 Always reply by calling the write_status tool with the result, never in plain text."""

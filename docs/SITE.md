@@ -11,7 +11,7 @@ python -m radar.scale                        # just the scale simulation -> out/
 
 One static page (`site/index.html`) plus its downloads, built from `data/` by
 `radar/site.py` with Jinja2. No server and no database: open it from any static
-host (GitHub Pages in step 6). `site/` is generated and gitignored. The map
+host; `.github/workflows/weekly.yml` publishes it to GitHub Pages. `site/` is generated and gitignored. The map
 loads Cytoscape.js 3.30.2 from jsDelivr; everything else is local.
 
 The build is deterministic for a given snapshot when the template writes the

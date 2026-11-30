@@ -64,7 +64,7 @@
   {% for p in programs %}
     <li class="prog">
       <div class="prog-head">{{ rag(p.status) }} <strong>{{ p.id }}</strong> {{ p.name }}</div>
-      <div class="small">forecast {{ p.forecast_end|d }} · target {{ p.target|d }} · slack <span class="{{ 'warn-late' if p.slack is not none and p.slack < 0 else '' }}">{{ p.slack|signed }}</span> business days</div>
+      <div class="small">forecast {{ p.forecast_end|d }} · target {{ p.target|d }} · <span class="{{ 'warn-late' if p.slack is not none and p.slack < 0 else '' }}">{{ p.slack|slack }}</span></div>
     </li>
   {% endfor %}
   </ul>
@@ -188,7 +188,7 @@
   <div class="scroll-x">
   <table class="compact pmo">
     <thead><tr>
-      <th>Program</th><th>Status</th><th>Target</th><th>Forecast</th><th class="num">Slack</th>
+      <th>Program</th><th>Status</th><th>Target</th><th>Forecast</th><th class="num" title="Business days between the program's forecast end and its target. Negative: forecast past target.">Slack (business days)</th>
       <th>Critical path</th><th class="num">Issues done / total</th><th class="num">Points done / total</th>
       <th class="num">Open blockers</th><th class="num">High</th><th class="num">Medium</th><th class="num">Info</th>
       <th class="num">Big blockers</th><th class="num">Knock-ons</th><th>Top risk</th><th>Decides</th>

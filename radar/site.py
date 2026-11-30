@@ -25,7 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
 from . import calendar as cal
-from . import config, export, model, rules
+from . import config, export, model, render, rules
 from . import scale as sc
 from . import eval as ev
 from . import graph as gr
@@ -317,6 +317,7 @@ def _env() -> Environment:
                       autoescape=select_autoescape(["html", "j2"]), trim_blocks=True, lstrip_blocks=True)
     env.filters["d"] = lambda s: cal.fmt(date.fromisoformat(s)) if s else "no date"
     env.filters["signed"] = lambda n: "n/a" if n is None else f"{n:+d}"
+    env.filters["slack"] = render.slack_words
     env.filters["linkkeys"] = lambda t: Markup(_inline(str(t), None))
     return env
 

@@ -24,12 +24,23 @@ def digest(inp: dict, draft: dict) -> str:
     return "\n".join(lines)
 
 
+def slack_words(slack: int | None) -> str:
+    """Program slack in words: it is the forecast end vs target, not one issue's lateness."""
+    if slack is None:
+        return "no forecast"
+    if slack < 0:
+        return f"{-slack} business day{'s' if slack != -1 else ''} past target"
+    if slack == 0:
+        return "on target, no buffer"
+    return f"{slack} business day{'s' if slack != 1 else ''} to spare"
+
+
 def programs(inp: dict, draft: dict) -> str:
     by_id = {p["id"]: p for p in inp["programs"]}
     out = []
     for p in draft["programs"]:
         meta = by_id[p["id"]]
-        slack = "" if meta["slack"] is None else f" ({meta['slack']:+d} business days)"
+        slack = "" if meta["slack"] is None else f": {slack_words(meta['slack'])}"
         out.append(f"**{meta['id']} {meta['name']}: {meta['status']}.** Forecast {_d(meta['forecast_end'])}, "
                    f"target {_d(meta['target'])}{slack}.")
         out += [f"- {line}" for line in p["lines"]]
