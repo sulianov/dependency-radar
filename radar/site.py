@@ -26,6 +26,7 @@ from markupsafe import Markup
 
 from . import calendar as cal
 from . import config, export, model, rules
+from . import scale as sc
 from . import eval as ev
 from . import graph as gr
 from . import status as st
@@ -265,6 +266,51 @@ def changes_view(prev: rules.Result | None, cur: rules.Result) -> dict:
     }
 
 
+# ---------------------------------------------------------------- scale tab
+def _nice_scale(v: float) -> tuple[int, int]:
+    """Axis max and tick step: 4-5 round ticks covering v plus a little headroom."""
+    for step in (5, 10, 20, 25, 40, 50, 100, 200, 250, 500):
+        top = int(-(-v * 1.08 // step) * step)
+        if top / step <= 5:
+            return top, step
+    return int(v * 1.1), int(v * 1.1)
+
+
+def scale_view(scale: dict) -> dict:
+    """Grouped bars per org size: manual chase touches vs radar alerts (mean over seeds,
+    with a min-max range line), and one TPM's weekly capacity as a reference line."""
+    cap = scale["assumptions"]["effort"]["tpm_weekly_touches"]
+    sizes = scale["sizes"]
+    W, H, L, R, T, B = 640, 300, 44, 16, 16, 36
+    pw, ph = W - L - R, H - T - B
+    ymax, step = _nice_scale(max([s["manual_touches"]["max"] for s in sizes] + [cap]))
+    y = lambda v: T + ph - ph * v / ymax  # noqa: E731
+    gw, bw, gap = pw / len(sizes), 40, 2
+    groups = []
+    for i, s in enumerate(sizes):
+        cx = L + gw * (i + 0.5)
+        bars = []
+        for j, (key, cls, name) in enumerate((("manual_touches", "s-manual", "Manual chase"),
+                                              ("radar_touches", "s-radar", "Radar alerts"))):
+            st = s[key]
+            x = cx - bw - gap / 2 if j == 0 else cx + gap / 2
+            top, base = y(st["mean"]), y(0)
+            r = min(4, max(0, base - top))
+            path = (f"M{x:.1f},{base:.1f} V{top + r:.1f} Q{x:.1f},{top:.1f} {x + r:.1f},{top:.1f} "
+                    f"H{x + bw - r:.1f} Q{x + bw:.1f},{top:.1f} {x + bw:.1f},{top + r:.1f} V{base:.1f} Z")
+            bars.append({"cls": cls, "name": name, "path": path, "x": x + bw / 2, "label_y": y(st["max"]) - 6,
+                         "mean": st["mean"], "min": st["min"], "max": st["max"],
+                         "range": (y(st["min"]), y(st["max"]))})
+        groups.append({"squads": s["squads"], "x": cx, "bars": bars})
+    ticks = [{"v": v, "y": y(v)} for v in range(0, ymax + 1, step)]
+    first_over = next((s["squads"] for s in sizes if s["manual_touches"]["mean"] > cap), None)
+    radar_over = next((s["squads"] for s in sizes if s["radar_touches"]["mean"] > cap), None)
+    big = sizes[-1]
+    return {"w": W, "h": H, "left": L, "right": W - R, "base": y(0), "top": T, "groups": groups, "ticks": ticks,
+            "cap": cap, "cap_y": y(cap), "first_over": first_over, "radar_over": radar_over, "largest": big,
+            "sizes": sizes, "assumptions": scale["assumptions"], "sim": scale["sim"]}
+
+
 # ---------------------------------------------------------------- render
 def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(HERE / "templates"),
@@ -290,6 +336,7 @@ def build(out: Path = ROOT / "site", data: Path = ROOT / "data", week: int | Non
     if eval_result is None:
         eval_result = ev.run(client, model_name if client else None)
     rows = export.rollup(cur, org, cfg)
+    scale_result = sc.run(rcfg=cfg)
     mp = map_elements(cur, org)
     keys = set(cur.snapshot.issues)
 
@@ -302,7 +349,7 @@ def build(out: Path = ROOT / "site", data: Path = ROOT / "data", week: int | Non
         "risks": risk_view(cur, history, org), "map": mp,
         "status": status, "source_note": source_note(status),
         "digest_html": md_to_html(status["markdown"], keys),
-        "changes": changes_view(prev, cur), "eval": eval_result,
+        "changes": changes_view(prev, cur), "eval": eval_result, "scale": scale_view(scale_result),
         "author": "Viacheslav Ulianov", "cfg": cfg,
     }
     ctx["asset_v"] = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((HERE / "static").iterdir()))).hexdigest()[:10]
@@ -315,6 +362,7 @@ def build(out: Path = ROOT / "site", data: Path = ROOT / "data", week: int | Non
     export.write(rows, cur, out)
     (out / f"status_week{week}.md").write_text(status["markdown"])
     (out / "eval.json").write_text(json.dumps(eval_result, indent=1) + "\n")
+    (out / "scale.json").write_text(json.dumps(scale_result, indent=1) + "\n")
     assets = out / "assets"
     if assets.exists():
         shutil.rmtree(assets)

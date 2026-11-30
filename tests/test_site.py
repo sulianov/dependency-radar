@@ -186,7 +186,7 @@ def test_rollup_csv_and_json(cur, tmp_path):
 # ---------------------------------------------------------------- full build
 def test_build_writes_every_file(built):
     out, ctx = built
-    for name in ("index.html", "pmo_rollup.csv", "pmo_rollup.json", "status_week4.md", "eval.json",
+    for name in ("index.html", "pmo_rollup.csv", "pmo_rollup.json", "status_week4.md", "eval.json", "scale.json",
                  "assets/site.css", "assets/site.js"):
         assert (out / name).is_file(), name
     assert (out / "status_week4.md").read_text() == ctx["status"]["markdown"]
@@ -199,7 +199,8 @@ def test_page_sections(built):
     for tab in ("map", "risks", "status", "pmo", "scale", "eval"):
         assert f'<section id="{tab}" class="panel"' in page
     assert page.index('id="big-blockers"') < page.index("All other flags")
-    assert "synthetic simulation" in page
+    assert "synthetic simulation" in page and page.count('class="bar s-') == 6
+    assert "Weekly TPM touches by org size" in page
     assert "Written by the template" in page
     assert 'href="pmo_rollup.csv"' in page and 'href="pmo_rollup.json"' in page
     assert ctx["eval"]["summary"]["passed"] and "(a) planted problems caught" in page

@@ -1,0 +1,37 @@
+# Scale simulation: synthetic orgs of different sizes, run through the same
+# rules (config/rules.toml) as the main scenario. Nothing here is measured from
+# a real org. Every number is an assumption, and the Scale tab prints them.
+
+[sim]
+sizes = [6, 12, 18]            # squads per simulated org
+seeds = [1, 2, 3, 4, 5]        # each size runs once per seed; the tab shows the mean and range
+squads_per_domain = 3
+quarter_start = 2027-01-04     # Monday
+as_of = 2027-02-22             # Monday, mid-quarter (same run date as week 4)
+sprint_start = 2027-02-15      # the active two-week sprint
+sprint_end = 2027-02-26
+stories_per_squad = 16         # each squad works one stream of stories, back to back
+story_days = 4                 # business days per story
+max_offset_days = 5            # squads start their streams 0-5 business days apart
+
+[deps]
+# Chance that a squad's upcoming work waits on a given other squad. A fixed
+# chance per pair means cross-squad handoffs grow with n(n-1), the number of
+# squad pairs: the reason coordination cost outgrows headcount.
+pair_probability = 0.2
+
+[problems]
+# Chance per cross-squad handoff that a problem is planted, where it can apply.
+stalled_blocker = 0.25     # blocker in progress, no update past its stall limit (R1)
+date_conflict = 0.06       # blocker due after the blocked work starts (R2)
+unacknowledged = 0.10      # cross-domain handoff with no dep-ack label (R5)
+added_mid_sprint = 0.30    # link created after the blocked work's sprint started (R6)
+big_blocker = 0.06         # blocker re-sized to 5 points (R8)
+
+[effort]
+# Manual: without the radar, a TPM checks every open cross-squad handoff each
+# week with both sides. With it, the TPM talks to the decider once per alert.
+manual_touches_per_link = 2
+radar_touches_per_alert = 1
+# What one TPM can chase in a week: about 40 ten-minute check-ins, ~7 hours.
+tpm_weekly_touches = 40

@@ -6,6 +6,7 @@ python -m radar.site --no-model              # template digest, template-only ev
 python -m radar.site --eval-from out/eval.json   # reuse a saved eval instead of rerunning it
 python -m radar.site --week 2                # any week that has a snapshot
 python -m radar.export --week 4              # just the PMO rollup -> out/pmo_rollup.csv / .json
+python -m radar.scale                        # just the scale simulation -> out/scale.json
 ```
 
 One static page (`site/index.html`) plus its downloads, built from `data/` by
@@ -24,7 +25,7 @@ digest (a test builds twice and compares bytes).
 | Risks | **Big blockers (R8) in their own highlighted section first**, then every other flag in rules order (severity, then warning days). Knock-ons (late starts behind a flagged issue) are nested under their root's row, never listed on their own. Each row: reason, keys, warning days and need date, the week it was first raised with the warning it gave then, and who decides. | `site.risk_view`, `site.first_raised`, `status.risk_groups` |
 | Weekly status | The digest exactly as validated, with a note saying whether Claude or the template wrote it (and why the template, if the model's drafts were rejected or the call failed). Next to it: what changed since last week. | `status.write_status`, `site.changes_view` (`diff.diff`) |
 | PMO export | One row per program: status, target, forecast, slack, critical path, progress, open blockers, flag counts, big blockers, knock-ons, top risk and who decides. Downloads: `pmo_rollup.csv`, `pmo_rollup.json` (the JSON adds each program's flags). | `export.rollup` |
-| Scale | Placeholder until step 5, labelled as a synthetic simulation. | |
+| Scale | Labelled synthetic simulation: weekly TPM check-ins by org size (6 / 12 / 18 squads), manual chase vs radar alerts, against one TPM's week; table with handoffs, alerts, warning days and planted problems caught; the assumptions. See [SCALE.md](SCALE.md). | `scale.run`, `site.scale_view` |
 | Eval | The mini eval's three checks, per scenario, and what the validator caught in rejected model drafts. Says plainly when no model was called. | `eval.run` (or `--eval-from`) |
 
 Every issue key on the page links to that issue on the map.

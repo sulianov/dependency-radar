@@ -216,11 +216,62 @@
 
 <!-- ============================================================ SCALE -->
 <section id="scale" class="panel" role="tabpanel">
-  <div class="placeholder">
-    <h2>Scale <span class="tag">synthetic simulation</span></h2>
-    <p>Coming in step 5: the same rules run on simulated orgs of 6, 12 and 18 squads, charting alerts and warning days against squad count, next to an estimate of the manual chase touches a TPM would need for the same coverage.</p>
-    <p class="muted small">Nothing on this tab is measured from a real org. It will be labelled as a simulation when it ships.</p>
+  {% set sv = scale %}
+  {% set big = sv.largest %}
+  <p class="lede"><span class="tag tag-sim">synthetic simulation</span> The same rules, run on simulated orgs of {{ sv.sizes|map(attribute="squads")|join(", ") }} squads ({{ sv.sizes[0].seeds }} seeds each). Cross-squad handoffs grow with the number of squad pairs, so chasing them by hand grows faster than headcount; alerts grow only with the problems.
+  At {{ big.squads }} squads: about <strong>{{ "%g"|format(big.manual_touches.mean) }}</strong> manual check-ins a week against <strong>{{ "%g"|format(big.radar_touches.mean) }}</strong> alerts.
+  {% if sv.first_over %}Manual chasing passes one TPM's week ({{ sv.cap }} check-ins) at {{ sv.first_over }} squads{% if not sv.radar_over %}; alerts stay under it at every size{% endif %}.{% endif %}</p>
+
+  <figure class="chart">
+    <figcaption><strong>Weekly TPM touches by org size</strong> <span class="muted small">mean over seeds; the thin line is the range</span></figcaption>
+    <ul class="chart-legend"><li><span class="key-sw s-manual"></span>Manual chase: {{ sv.assumptions.effort.manual_touches_per_link }} check-ins per open cross-squad handoff</li><li><span class="key-sw s-radar"></span>Radar: {{ sv.assumptions.effort.radar_touches_per_alert }} conversation per alert</li></ul>
+    <svg viewBox="0 0 {{ sv.w }} {{ sv.h }}" role="img" aria-label="Grouped bars: manual chase touches versus radar alerts for each org size; the table below has the numbers">
+      {% for t in sv.ticks %}
+      <line class="grid" x1="{{ sv.left }}" x2="{{ sv.right }}" y1="{{ '%.1f'|format(t.y) }}" y2="{{ '%.1f'|format(t.y) }}"/>
+      <text class="tick" x="{{ sv.left - 6 }}" y="{{ '%.1f'|format(t.y + 4) }}" text-anchor="end">{{ t.v }}</text>
+      {% endfor %}
+      <line class="cap" x1="{{ sv.left }}" x2="{{ sv.right }}" y1="{{ '%.1f'|format(sv.cap_y) }}" y2="{{ '%.1f'|format(sv.cap_y) }}"/>
+      <text class="cap-label" x="{{ sv.left + 6 }}" y="{{ '%.1f'|format(sv.cap_y - 6) }}" text-anchor="start">one TPM's week ≈ {{ sv.cap }} check-ins</text>
+      {% for g in sv.groups %}
+      <g class="grp">
+        <title>{{ g.squads }} squads: manual {{ "%g"|format(g.bars[0].mean) }} ({{ g.bars[0].min }}-{{ g.bars[0].max }}), radar {{ "%g"|format(g.bars[1].mean) }} ({{ g.bars[1].min }}-{{ g.bars[1].max }})</title>
+        {% for b in g.bars %}
+        <path class="bar {{ b.cls }}" d="{{ b.path }}"/>
+        <line class="range" x1="{{ '%.1f'|format(b.x) }}" x2="{{ '%.1f'|format(b.x) }}" y1="{{ '%.1f'|format(b.range[0]) }}" y2="{{ '%.1f'|format(b.range[1]) }}"/>
+        <text class="val" x="{{ '%.1f'|format(b.x) }}" y="{{ '%.1f'|format(b.label_y) }}" text-anchor="middle">{{ "%g"|format(b.mean) }}</text>
+        {% endfor %}
+        <text class="cat" x="{{ '%.1f'|format(g.x) }}" y="{{ '%.1f'|format(sv.base + 22) }}" text-anchor="middle">{{ g.squads }} squads</text>
+      </g>
+      {% endfor %}
+      <line class="axis" x1="{{ sv.left }}" x2="{{ sv.right }}" y1="{{ '%.1f'|format(sv.base) }}" y2="{{ '%.1f'|format(sv.base) }}"/>
+    </svg>
+  </figure>
+
+  <div class="scroll-x">
+  <table class="compact">
+    <thead><tr><th class="num">Squads</th><th class="num">Squad pairs</th><th class="num">Open cross-squad handoffs</th><th class="num">Alerts</th><th class="num">High</th>
+      <th class="num" title="Median business days between the run and the date the blocked work needs to start">Median warning days</th><th class="num">Manual touches / week</th><th class="num">Radar touches / week</th><th class="num">Planted problems caught</th></tr></thead>
+    <tbody>
+    {% for s in sv.sizes %}
+      <tr><td class="num">{{ s.squads }}</td><td class="num">{{ s.squad_pairs }}</td>
+        {% for k in ("open_cross_links", "alerts", "high", "warning_median", "manual_touches", "radar_touches") %}
+        <td class="num">{% if s[k].mean is none %}n/a{% else %}{{ "%g"|format(s[k].mean) }} <span class="muted small">{{ "%g"|format(s[k].min) }}-{{ "%g"|format(s[k].max) }}</span>{% endif %}</td>
+        {% endfor %}
+        <td class="num">{{ s.caught }}/{{ s.planted }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
   </div>
+
+  <h2>Assumptions</h2>
+  <ul class="small assumptions">
+    <li>Each squad works one stream of {{ sv.sim.stories_per_squad }} stories of {{ sv.sim.story_days }} business days; run date {{ sv.sim.as_of|d }}, mid-quarter.</li>
+    <li>A squad's upcoming work waits on any given other squad with probability {{ sv.assumptions.deps.pair_probability }}.</li>
+    <li>Problems planted per cross-squad handoff, where they can apply: stalled blocker {{ sv.assumptions.problems.stalled_blocker }}, date conflict {{ sv.assumptions.problems.date_conflict }}, unacknowledged cross-domain {{ sv.assumptions.problems.unacknowledged }}, added mid-sprint {{ sv.assumptions.problems.added_mid_sprint }}, big blocker {{ sv.assumptions.problems.big_blocker }}.</li>
+    <li>Manual: a TPM checks every open cross-squad handoff weekly with both sides. Radar: one conversation with the decider per alert. One TPM ≈ {{ sv.cap }} check-ins a week (about 10 minutes each).</li>
+    <li>Nothing here is measured from a real org. The rules (config/rules.toml) are the same ones that produce the other tabs; the inputs are config/scale.toml.</li>
+  </ul>
+  <p class="small"><a href="scale.json" download>Download scale.json</a></p>
 </section>
 
 <!-- ============================================================ EVAL -->
