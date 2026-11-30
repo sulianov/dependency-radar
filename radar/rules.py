@@ -45,6 +45,11 @@ class Flag:
 
     @property
     def id(self) -> str:
+        """Stable across weeks, so the diff can tell new flags from ongoing ones."""
+        if self.rule == "R3":
+            return f"R3::{self.program}"
+        if self.rule == "R7":
+            return f"R7::{self.squads[0]}"
         return f"{self.rule}:{self.kind or ''}:{'+'.join(self.issue_keys[:2])}"
 
     def to_dict(self) -> dict:

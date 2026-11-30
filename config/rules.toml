@@ -61,3 +61,8 @@ big_severity = "Medium"
 urgent_points = 3
 urgent_priorities = ["Highest", "High"]
 urgent_severity = "High"
+
+[status]  # program Red/Amber/Green, set by rules, never by the model
+# Red: any High flag in the program, or forecast past target.
+# Amber: any Medium flag, or slack at or under this many business days.
+amber_slack_days = 3
