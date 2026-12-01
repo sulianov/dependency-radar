@@ -10,6 +10,7 @@ Bad input raises ValueError with a message meant to be shown to the agent.
 from __future__ import annotations
 
 import copy
+from datetime import date
 from functools import lru_cache
 
 from . import calendar as cal
@@ -161,6 +162,14 @@ def _neighbour(i: model.Issue) -> dict:
             "status_category": i.category, "start": _iso(i.start), "due": _iso(i.due)}
 
 
+def _change(c: model.FieldChange) -> dict:
+    d = {"date": c.ts.date().isoformat(), "field": c.field, "from": c.old, "to": c.new}
+    if c.field in ("duedate", "start") and c.old and c.new:
+        # business days moved; positive = later. Given so the agent never counts days itself.
+        d["shift_bdays"] = cal.slack(date.fromisoformat(c.old[:10]), date.fromisoformat(c.new[:10]))
+    return d
+
+
 def issue_detail(key: str, week: int = 4) -> dict:
     """One issue: fields, what it blocks and waits on, flags that mention it, knock-ons it causes."""
     res = _result(_week(week))
@@ -180,8 +189,7 @@ def issue_detail(key: str, week: int = 4) -> dict:
         "on_critical_path_of": [pid for pid, fc in res.forecasts.items() if k in fc.critical_path],
         "blocks": [_neighbour(b) for b in snap.blocks(k)][:MAX_ITEMS],
         "blocked_by": [_neighbour(b) for b in snap.blocked_by(k)][:MAX_ITEMS],
-        "history": [{"date": c.ts.date().isoformat(), "field": c.field, "from": c.old, "to": c.new}
-                    for c in i.changes][-MAX_ITEMS:],
+        "history": [_change(c) for c in i.changes][-MAX_ITEMS:],
         "flags": [_flag(f, deciders, res, raised) for f in mentions[:MAX_ITEMS]],
         "knock_ons_caused": [_flag(f, deciders, res, raised) for f in res.knock_ons(k)][:MAX_ITEMS],
     }

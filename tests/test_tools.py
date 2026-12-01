@@ -73,7 +73,11 @@ def test_first_raised_comes_from_earlier_weeks():
 def test_issue_detail_history_shows_reestimate():
     hist = tools.issue_detail("ENG-268")["history"]
     assert {"date": "2027-02-10", "field": "points", "from": "3", "to": "8"} in hist
-    assert {"date": "2027-02-10", "field": "duedate", "from": "2027-02-17", "to": "2027-02-25"} in hist
+    assert {"date": "2027-02-10", "field": "duedate", "from": "2027-02-17", "to": "2027-02-25",
+            "shift_bdays": 6} in hist
+    core = tools.issue_detail("CORE-127")["history"]
+    assert {"date": "2027-02-05", "field": "duedate", "from": "2027-02-12", "to": "2027-02-24",
+            "shift_bdays": 8} in core
 
 
 def test_what_if_new_flags_have_no_history():

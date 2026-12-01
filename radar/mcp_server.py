@@ -107,8 +107,9 @@ def issue_detail(key: Key, week: Week = 4) -> dict[str, Any]:
     points, assignee), forecast finish, which programs' critical path it is on,
     `blocks` (issues waiting on it) and `blocked_by` (issues it waits on), each
     with squad and dates, `history` (dated changes to status, due date, start date,
-    points and labels, oldest first: shows re-estimates), the risk flags that mention
-    it, and the knock-on late starts it causes.
+    points and labels, oldest first; a date change carries shift_bdays, the business
+    days it moved, positive = later), the risk flags that mention it, and the
+    knock-on late starts it causes.
 
     Use for: "tell me about CORE-127", "who is waiting on DATA-377?", "why did ENG-268 slip?"
     """
