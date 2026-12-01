@@ -60,6 +60,27 @@ def test_issue_detail_core_127():
     assert {f["issue_keys"][0] for f in d["knock_ons_caused"]} == {"API-316", "API-317"}
 
 
+def test_first_raised_comes_from_earlier_weeks():
+    risks = _by_id(tools.list_risks(4)["risks"])
+    assert risks["R8:urgent:CORE-127+API-316"]["first_raised"] == {"week": 1, "as_of": "2027-02-01", "warning_days": 10}
+    assert risks["R5::INFRA-231+RPT-387"]["first_raised"]["week"] == 1
+    assert risks["R2::CORE-127+API-316"]["first_raised"]["week"] == 2
+    assert risks["R6::CORE-129+API-318"]["first_raised"]["week"] == 4
+    # a week-2 view must not see week 3 or 4
+    assert all(r["first_raised"]["week"] <= 2 for r in tools.list_risks(2)["risks"])
+
+
+def test_issue_detail_history_shows_reestimate():
+    hist = tools.issue_detail("ENG-268")["history"]
+    assert {"date": "2027-02-10", "field": "points", "from": "3", "to": "8"} in hist
+    assert {"date": "2027-02-10", "field": "duedate", "from": "2027-02-17", "to": "2027-02-25"} in hist
+
+
+def test_what_if_new_flags_have_no_history():
+    new = tools.what_if_slip("CORE-127", 6)["new_flags"]
+    assert new and all("first_raised" not in f for f in new)
+
+
 def test_what_if_slip_core_127_five_days():
     out = tools.what_if_slip("CORE-127", 5, 4)
     progs = _by_id(out["programs"])

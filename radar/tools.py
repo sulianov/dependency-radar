@@ -13,7 +13,7 @@ import copy
 from functools import lru_cache
 
 from . import calendar as cal
-from . import config, model, rules, status
+from . import config, model, rules, site, status
 
 DATA = config.ROOT / "data"
 WEEKS = (1, 2, 3, 4)
@@ -40,6 +40,12 @@ def _programs() -> dict[str, dict]:
 def _result(week: int) -> rules.Result:
     snap = model.load(DATA / f"issues_week{week}.json")
     return rules.evaluate(snap, _programs(), _cfg())
+
+
+@lru_cache(maxsize=len(WEEKS))
+def _raised(week: int) -> dict[str, dict]:
+    """Flag id -> first week it was raised (up to `week`) and its warning days then."""
+    return site.first_raised({w: _result(w) for w in WEEKS if w <= week})
 
 
 def _week(week) -> int:
@@ -97,12 +103,14 @@ def _deciders(res: rules.Result) -> dict[str, str]:
     return {g["id"]: g["decider"] for g in status.risk_groups(res, _org())}
 
 
-def _flag(f: rules.Flag, deciders: dict[str, str], res: rules.Result) -> dict:
+def _flag(f: rules.Flag, deciders: dict[str, str], res: rules.Result, raised: dict | None = None) -> dict:
     d = {
         "id": f.id, "rule": f.rule, "severity": f.severity, "title": f.title, "reason": f.reason,
         "issue_keys": f.issue_keys, "warning_days": f.warning_days, "need_date": _iso(f.need_date),
         "program": f.program, "squads": f.squads,
     }
+    if raised is not None:
+        d["first_raised"] = raised.get(f.id)  # None for a flag that only exists in a what-if
     if f.caused_by:
         d["caused_by"] = f.caused_by
     else:
@@ -120,7 +128,7 @@ def _forecast(fc) -> dict:
 def program_status(week: int = 4) -> dict:
     """Per program: target, forecast end, slack, Red/Amber/Green, critical path, top risk."""
     res = _result(_week(week))
-    deciders = _deciders(res)
+    deciders, raised = _deciders(res), _raised(week)
     out = []
     for p in status.program_status(res, _cfg()):
         fc = res.forecasts[p["id"]]
@@ -129,7 +137,7 @@ def program_status(week: int = 4) -> dict:
             "id": p["id"], "name": p["name"], "status": p["status"], "target": p["target"],
             **_forecast(fc),
             "open_risks": len(p["flags"]),
-            "top_risk": _flag(top, deciders, res) if top else None,
+            "top_risk": _flag(top, deciders, res, raised) if top else None,
         })
     return {**_header(res), "programs": out}
 
@@ -142,10 +150,10 @@ def list_risks(week: int = 4, program: str | None = None, severity: str | None =
     sev = _severity(severity) if severity else None
     flags = res.flags if include_knock_ons else res.primary
     flags = [f for f in flags if (pid is None or f.program == pid) and (sev is None or f.severity == sev)]
-    deciders = _deciders(res)
+    deciders, raised = _deciders(res), _raised(week)
     return {**_header(res), "filters": {"program": pid, "severity": sev, "include_knock_ons": include_knock_ons},
             "total": len(flags), "returned": min(len(flags), MAX_ITEMS), "truncated": len(flags) > MAX_ITEMS,
-            "risks": [_flag(f, deciders, res) for f in flags[:MAX_ITEMS]]}
+            "risks": [_flag(f, deciders, res, raised) for f in flags[:MAX_ITEMS]]}
 
 
 def _neighbour(i: model.Issue) -> dict:
@@ -158,7 +166,7 @@ def issue_detail(key: str, week: int = 4) -> dict:
     res = _result(_week(week))
     k = _key(res, key)
     snap, i = res.snapshot, res.snapshot.issues[k]
-    deciders = _deciders(res)
+    deciders, raised = _deciders(res), _raised(week)
     mentions = [f for f in res.flags if k in f.issue_keys]
     finish = {pid: fc.finish[k] for pid, fc in res.forecasts.items() if k in fc.finish}
     return {
@@ -172,8 +180,10 @@ def issue_detail(key: str, week: int = 4) -> dict:
         "on_critical_path_of": [pid for pid, fc in res.forecasts.items() if k in fc.critical_path],
         "blocks": [_neighbour(b) for b in snap.blocks(k)][:MAX_ITEMS],
         "blocked_by": [_neighbour(b) for b in snap.blocked_by(k)][:MAX_ITEMS],
-        "flags": [_flag(f, deciders, res) for f in mentions[:MAX_ITEMS]],
-        "knock_ons_caused": [_flag(f, deciders, res) for f in res.knock_ons(k)][:MAX_ITEMS],
+        "history": [{"date": c.ts.date().isoformat(), "field": c.field, "from": c.old, "to": c.new}
+                    for c in i.changes][-MAX_ITEMS:],
+        "flags": [_flag(f, deciders, res, raised) for f in mentions[:MAX_ITEMS]],
+        "knock_ons_caused": [_flag(f, deciders, res, raised) for f in res.knock_ons(k)][:MAX_ITEMS],
     }
 
 

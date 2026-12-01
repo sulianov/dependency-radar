@@ -26,7 +26,8 @@ Data: four weekly Jira-shaped snapshots, Mondays Feb 1, 8, 15 and 22 2027 (weeks
 Week 4 is the latest and the default. All data is synthetic.
 
 Every number, date, key, severity and decider comes from a deterministic rules engine. \
-Quote them; don't recompute slack, dates or severities yourself. All durations are business days. \
+Quote them; don't recompute slack, dates or severities yourself. If a fact is not in a tool result, \
+say so rather than filling it in from elsewhere. All durations are business days. \
 Say slack in words ("3 business days past target"), using the `slack` field.
 
 Read-only: nothing here changes Jira or the data. what_if_slip works on an in-memory copy.
@@ -84,8 +85,9 @@ def list_risks(
     Each risk: id, rule (R1-R8), severity, title, reason (one sentence with keys and
     dates), issue_keys (first = root issue), warning_days (business days before the
     blocked work must start; negative = already passed), need_date, program, squads,
-    decider (the squad lead who owns the call), and knock_ons (keys of late starts it
-    causes). At most 20 are returned; `truncated` says if there were more.
+    decider (the squad lead who owns the call), knock_ons (keys of late starts it
+    causes), and first_raised (week and date the radar first raised it, with the
+    warning days it gave then). At most 20 are returned; `truncated` says if there were more.
 
     Rules: R1 blocker not moving, R2 date conflict, R3 negative program slack,
     R4 circular dependency, R5 cross-domain dependency nobody acknowledged,
@@ -104,10 +106,11 @@ def issue_detail(key: Key, week: Week = 4) -> dict[str, Any]:
     Fields (summary, type, priority, status, squad, domain, program, start, due,
     points, assignee), forecast finish, which programs' critical path it is on,
     `blocks` (issues waiting on it) and `blocked_by` (issues it waits on), each
-    with squad and dates, the risk flags that mention it, and the knock-on late
-    starts it causes.
+    with squad and dates, `history` (dated changes to status, due date, start date,
+    points and labels, oldest first: shows re-estimates), the risk flags that mention
+    it, and the knock-on late starts it causes.
 
-    Use for: "tell me about CORE-127", "who is waiting on DATA-377?"
+    Use for: "tell me about CORE-127", "who is waiting on DATA-377?", "why did ENG-268 slip?"
     """
     return tools.issue_detail(key, week)
 
