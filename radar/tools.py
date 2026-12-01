@@ -89,11 +89,11 @@ def _iso(d) -> str | None:
 def _slack_words(slack: int | None) -> str | None:
     if slack is None:
         return None
-    if slack < 0:
-        return f"{-slack} business days past target"
     if slack == 0:
         return "on the target date, no days to spare"
-    return f"{slack} business days to spare"
+    n = abs(slack)
+    days = f"{n} business day{'s' if n != 1 else ''}"
+    return f"{days} past target" if slack < 0 else f"{days} to spare"
 
 
 def _header(res: rules.Result) -> dict:

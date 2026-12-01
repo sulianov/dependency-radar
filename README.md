@@ -34,6 +34,9 @@ programs) is invented. Built by Viacheslav Ulianov.
 - **Scale.** A labelled synthetic simulation of 6, 12 and 18 squads through the
   same rules: chasing every handoff by hand outgrows one TPM's week at 12
   squads, and alerts stay inside it at 18.
+- **Agent access (MCP).** Four read-only tools let Claude Code or Claude
+  Desktop answer "what's on P1's critical path?" or "what breaks if CORE-127
+  slips 5 days?" with every number taken from the rules engine.
 
 The Monday GitHub Actions run tests, rebuilds the site and publishes it to
 GitHub Pages ([weekly.yml](.github/workflows/weekly.yml)).
@@ -56,6 +59,20 @@ pytest
 Requires Python 3.12+. Claude is used when `ANTHROPIC_API_KEY` is set (or
 after `ant auth login`); without credentials everything runs on the template.
 Model: `claude-sonnet-5-5`, override with `RADAR_MODEL`.
+
+## Use it from an agent (MCP)
+
+```bash
+pip install -e ".[mcp]"
+claude mcp add -s user dependency-radar -- "$PWD/.venv/bin/python" -m radar.mcp_server
+```
+
+Then ask Claude things like "What are the High risks this week, and who
+decides each one?" or "What breaks if CORE-127 slips another 5 business
+days?". Four tools: `program_status`, `list_risks`, `issue_detail`,
+`what_if_slip`. Read-only, local, synthetic data. Claude Desktop config,
+design decisions, what testing with an agent changed, and what a write
+version would need: [docs/MCP.md](docs/MCP.md).
 
 ## Weekly run
 
@@ -91,6 +108,8 @@ radar/eval.py       mini eval over 10 fixed scenarios
 radar/export.py     PMO rollup, one row per program (CSV and JSON)
 radar/scale.py      synthetic orgs of 6 / 12 / 18 squads through the same rules
 radar/site.py       static report site: map, risks, weekly status, PMO export, scale, eval
+radar/tools.py      agent-facing queries: program status, risks, issue detail, what-if slip
+radar/mcp_server.py MCP server (stdio) exposing those four tools, read-only
 radar/templates/    Jinja2 page template
 radar/static/       site CSS and JS (map uses Cytoscape.js from a CDN)
 data/               generated snapshots (committed so the site can build from them)
@@ -99,8 +118,9 @@ docs/RULES.md       what each rule checks, the forecast model, knock-on grouping
 docs/STATUS.md      the AI part: what the model sees, what the validator rejects, the eval
 docs/SITE.md        the report site: each tab and what it is built from
 docs/SCALE.md       the scale simulation: model, assumptions, what it does and doesn't show
+docs/MCP.md         the MCP server: tools, design decisions, agent testing, what a write version needs
 docs/img/           screenshot for this README
-tests/              generator, rule unit tests, planted scenario, status pipeline, site, export, scale
+tests/              generator, rule unit tests, planted scenario, status pipeline, site, export, scale, MCP tools
 .github/workflows/  weekly test, build and Pages deploy
 ```
 

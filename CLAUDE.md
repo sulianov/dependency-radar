@@ -5,7 +5,7 @@ Portfolio demo for cross-squad TPM roles, by Viacheslav Ulianov. One TPM keeps
 in, then a dependency map, risk flags with reasons, and a weekly status a VP
 reads without asking.
 
-`BUILD_PLAN.md` (gitignored, local only) is the original plan. This file
+`BUILD_PLAN.md` and `BUILD_PLAN_MCP.md` (gitignored, local only) are the plans. This file
 records where the build stands and the decisions made since.
 
 ## Hard rules
@@ -15,7 +15,7 @@ records where the build stands and the decisions made since.
 - Never push. Commit locally only when asked, one step per commit, and stop
   after each step for review. Viacheslav pushes himself.
 - API key only in env vars (`ANTHROPIC_API_KEY`) and GitHub Actions secrets. Never in the repo.
-- Don't commit `BUILD_PLAN.md` (it names the target employer and a past employer).
+- Don't commit `BUILD_PLAN.md` or `BUILD_PLAN_MCP.md` (they name the target employer and a past employer).
 - Use the full name "Viacheslav Ulianov" wherever an author name appears.
 
 ## Status
@@ -27,15 +27,18 @@ records where the build stands and the decisions made since.
 | 3 | Weekly diff, Claude status writer, validator, template fallback, mini eval | done; eval run with Claude: 70/70 caught, 30/30 High, 0 invented keys, 7 first drafts rejected (all length), all fixed on retry |
 | 4 | Static report site (`radar/site.py`), PMO export (`radar/export.py`), eval tab | done |
 | 5 | Scale simulation (6 / 12 / 18 squads) + chart | done (`radar/scale.py`, `config/scale.toml`, docs/SCALE.md) |
-| 6 | GitHub Actions weekly cron, Pages, README, screenshot | done locally; not pushed, Pages not yet enabled |
+| 6 | GitHub Actions weekly cron, Pages, README, screenshot | done; pushed, Pages live |
+| MCP 0-3 | `radar/tools.py`, `radar/mcp_server.py`, tested in Claude Code inside and outside the repo | done |
+| MCP 4 | docs/MCP.md, README section | done |
+| MCP 5 | 2-minute Loom | Viacheslav |
 
-Tests: 179 passing (`pytest`). Requires Python 3.12+ (uses `tomllib`). System
+Tests: 206 passing (`pytest`). Requires Python 3.12+ (uses `tomllib`). System
 `python3` here is 3.10: use `.venv` (made with `uv venv --python 3.12 .venv`).
 
 ## Commands
 
 ```bash
-pip install -e ".[dev,ai]"
+pip install -e ".[dev,ai,mcp]"
 python generate.py                      # data/issues_week1..4.json + data/expected_flags.json
 python -m radar data/issues_week4.json  # flags, knock-ons, forecast per program
 python -m radar.status --week 4         # digest -> out/ (Claude if ANTHROPIC_API_KEY set, else template)
@@ -43,6 +46,7 @@ python -m radar.status --week 4 --no-model
 python -m radar.eval                    # 10 scenarios; exits 1 if any check fails
 python -m radar.site --no-model         # site/ (index.html, pmo_rollup.csv/.json, eval.json)
 python -m radar.export --week 4         # out/pmo_rollup.csv / .json
+python -m radar.mcp_server              # MCP server, stdio (normally started by the client)
 pytest
 ```
 
@@ -67,10 +71,13 @@ radar/render.py     markdown for the digest (shared with the validator's word co
 radar/eval.py       mini eval, 10 fixed scenarios
 radar/export.py     PMO rollup per program (CSV + JSON)
 radar/site.py       static site builder; radar/templates/index.html.j2, radar/static/site.{css,js}
+radar/tools.py      agent queries: program_status, list_risks, issue_detail, what_if_slip (JSON-safe dicts)
+radar/mcp_server.py MCP SDK v2 MCPServer, stdio, thin wrappers over tools.py
 docs/DATA.md        data contract + planted-problem table with keys
 docs/RULES.md       each rule's exact trigger, forecast model, grouping
 docs/STATUS.md      the AI part: what the model sees, validator checks, eval, the stance
 docs/SITE.md        each tab and what it is built from
+docs/MCP.md         MCP server: tools, design decisions, agent-testing findings, write-version needs
 tests/              generator, rule units (jira_fixture.py builds tiny snapshots), planted scenario, status pipeline (FakeClient)
 ```
 
@@ -147,8 +154,24 @@ generator's random draw order changes; then update docs/DATA.md and the tests.
 - Program slack is shown in words ("N business days past target" / "to spare"),
   never as a bare signed number.
 
+## MCP decisions
+
+- MCP Python SDK v2 (`mcp>=2.3,<3`): `MCPServer`, not v1's `FastMCP`.
+- Four coarse read-only tools; no writes to Jira or `data/`. `what_if_slip`
+  deep-copies the snapshot, moves due (and start if not started) by N bdays,
+  re-runs the rules, reports new / cleared / changed flags.
+- v2 hides non-`ToolError` exception text, so wrappers turn `ValueError` into
+  `ToolError`: the agent sees why a call failed.
+- Bounds live in the JSON schema too (week 1-4, slip 1-30, severity enum).
+- Agent testing rule: when the agent states a fact the tools didn't return,
+  make the tool return it rather than tighten the prompt. That added
+  `first_raised` on flags, `history` on issues, and `shift_bdays` on date changes.
+- Test the agent from outside the repo (`claude mcp add -s user`), or it reads
+  facts from CLAUDE.md and docs instead of the tools.
+
 ## Next
 
-- Viacheslav: push; Settings > Pages > Source "GitHub Actions"; add the
-  `ANTHROPIC_API_KEY` repository secret; add the live Pages link to the README.
-- Viacheslav's to-dos: AI essay paragraph (eval numbers above), 2-minute Loom.
+- Viacheslav: add the live Pages link (https://sulianov.github.io/dependency-radar/) to the README;
+  `ANTHROPIC_API_KEY` repository secret if not added.
+- Viacheslav's to-dos: AI essay paragraph (eval numbers above), 2-minute Loom
+  covering the site and the MCP server.

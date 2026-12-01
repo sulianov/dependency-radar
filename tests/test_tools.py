@@ -101,7 +101,8 @@ def test_what_if_slip_core_127_five_days():
 
 def test_what_if_slip_one_more_day_raises_r3():
     out = tools.what_if_slip("CORE-127", 6, 4)
-    assert _by_id(out["programs"])["P2"]["after"]["slack_bdays"] == -1
+    p2 = _by_id(out["programs"])["P2"]["after"]
+    assert p2["slack_bdays"] == -1 and p2["slack"] == "1 business day past target"
     assert "R3::P2" in {f["id"] for f in out["new_flags"]}
 
 
